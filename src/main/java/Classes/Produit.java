@@ -1,4 +1,4 @@
-package models;
+package Classes;
 
 public class Produit extends Article {
     // Attributs spécifiques à un produit
@@ -6,14 +6,10 @@ public class Produit extends Article {
     private int quantite;          // Quantité disponible en stock
     private String categorie;      // Catégorie (ex : "Roses", "Plantes", "Bouquets")
 
-    // Constructeur par défaut
-    public Produit() {
-        super();
-    }
-
+   
     // Constructeur avec paramètres
-    public Produit(int id, String nom, String description, double prix, int quantite, String categorie) {
-        super(id, nom, prix); // Appelle le constructeur de la classe parent
+    public Produit(String nom, String description, double prix, int quantite, String categorie) {
+        super(nom, description, prix); // Appelle le constructeur de la classe parent
         if (quantite < 0) throw new IllegalArgumentException("La quantité ne peut pas être négative.");
 
         this.description = description;
@@ -51,7 +47,6 @@ public class Produit extends Article {
     @Override
     public String toString() {
         return "Produit{" +
-                "id=" + getId() +
                 ", nom='" + getNom() + '\'' +
                 ", prix=" + getPrix() +
                 ", description='" + description + '\'' +
@@ -71,5 +66,10 @@ public class Produit extends Article {
             throw new IllegalArgumentException("Quantité vendue dépasse le stock disponible.");
         }
         this.quantite -= quantiteVendue;
+    }
+
+    @Override
+    public double calculerPrixTotal() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }

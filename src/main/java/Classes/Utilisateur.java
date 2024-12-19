@@ -1,4 +1,4 @@
-package models;
+package Classes;
 
 public class Utilisateur {
     private int id;
@@ -82,3 +82,4 @@ public class Utilisateur {
                 ", adresse='" + adresse + '\'' +
                 '}';
     }
+}

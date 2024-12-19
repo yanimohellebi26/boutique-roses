@@ -1,3 +1,5 @@
+package Classes;
+
 // Classe Fleuriste qui hérite de Utilisateur
 public class Fleuriste extends Utilisateur {
     private String boutique; // Le nom de la boutique du fleuriste

@@ -1,4 +1,4 @@
-package models;
+package Classes;
 
 // Classe abstraite pour représenter un article vendu dans la boutique
 public abstract class Article {

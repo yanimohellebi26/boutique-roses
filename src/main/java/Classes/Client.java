@@ -1,4 +1,4 @@
-package models;
+package Classes;
 
 // Classe Client qui hérite de Utilisateur
 public class Client extends Utilisateur {
