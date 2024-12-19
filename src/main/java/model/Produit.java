@@ -1,4 +1,4 @@
-package Classes;
+package model;
 
 public class Produit extends Article {
     // Attributs spécifiques à un produit

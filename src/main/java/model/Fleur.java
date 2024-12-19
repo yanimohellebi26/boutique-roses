@@ -1,4 +1,4 @@
-package Classes;
+package model;
 
 // Interface pour représenter les caractéristiques communes des fleurs
 public interface Fleur {

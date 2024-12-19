@@ -1,4 +1,4 @@
-package Classes;
+package model;
 
 // Classe Fleuriste qui hérite de Utilisateur
 public class Fleuriste extends Utilisateur {

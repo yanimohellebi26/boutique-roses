@@ -1,4 +1,4 @@
-package Classes;
+package model;
 
 public class Utilisateur {
     private int id;
