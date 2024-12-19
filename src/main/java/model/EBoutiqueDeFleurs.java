@@ -4,10 +4,6 @@
 
 
 
-/**
- *
- * @author bahdjjaa
- */
 public class EBoutiqueDeFleurs {
 
     public static void main(String[] args) {
