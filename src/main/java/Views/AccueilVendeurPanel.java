@@ -1,4 +1,4 @@
-package Vues.accueil;
+package Views;
 
 import model.Fleuriste;
 

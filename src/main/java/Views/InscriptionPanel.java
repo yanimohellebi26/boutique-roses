@@ -1,4 +1,4 @@
-package Vues.utilisateur;
+package Views;
 
 import model.Client;
 import model.Fleuriste;

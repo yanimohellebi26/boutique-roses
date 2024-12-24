@@ -1,4 +1,4 @@
-package Vues.utilisateur;
+package Views;
 
 import dao.UtilisateurDAO;
 import model.Utilisateur;

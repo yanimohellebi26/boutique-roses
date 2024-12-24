@@ -1,4 +1,4 @@
-package Vues.produits;
+package Views;
 
 import model.Produit;
 import dao.ProduitDAO;
