@@ -1,13 +1,6 @@
 package model;
 
-import Vues.VueAccueilClient;
-import Vues.VueAvisClient;
-import Vues.VueConnexion;
-import Vues.VueCreationDeCompte;
-import Vues.VueDetailsBouquet;
-import Vues.VueDetailsBoutiqueFleuriste;
-import Vues.VuePanierClient;
-import Vues.VuePersonnalisationBouquetClient;
+import Vues.*;
 import java.util.Date;
 
 public class EBoutiqueDeFleurs {
@@ -44,6 +37,10 @@ public class EBoutiqueDeFleurs {
        VueDetailsBoutiqueFleuriste Vue1 = new VueDetailsBoutiqueFleuriste();
        Vue1.setVisible(true);
        
+       VueCreationDeCompte vue5 = new VueCreationDeCompte();
+       vue5.setVisible(true);
+       
+       /*
        VueAccueilClient vue2 = new VueAccueilClient();
        vue2.setVisible(true);
        
@@ -53,8 +50,7 @@ public class EBoutiqueDeFleurs {
        VueConnexion vue4 = new VueConnexion();
        vue4.setVisible(true);
        
-       VueCreationDeCompte vue5 = new VueCreationDeCompte();
-       vue5.setVisible(true);
+      
        
        VueDetailsBouquet vue6 = new VueDetailsBouquet();
        vue6.setVisible(true);
@@ -64,7 +60,7 @@ public class EBoutiqueDeFleurs {
        
        VuePersonnalisationBouquetClient vue8 = new VuePersonnalisationBouquetClient();
        vue8.setVisible(true);
-       
+       */
        
     }
 }
