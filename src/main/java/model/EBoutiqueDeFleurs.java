@@ -34,32 +34,33 @@ public class EBoutiqueDeFleurs {
         // Affichage des détails du bouquet
         System.out.println(bouquet);
        
-       VueDetailsBoutiqueFleuriste Vue1 = new VueDetailsBoutiqueFleuriste();
-       Vue1.setVisible(true);
        
        VueCreationDeCompte vue5 = new VueCreationDeCompte();
        vue5.setVisible(true);
        
-       /*
-       VueAccueilClient vue2 = new VueAccueilClient();
-       vue2.setVisible(true);
        
-       VueAvisClient vue3 = new VueAvisClient();
-       vue3.setVisible(true);
+       
+       /*
+       VueDetailsBoutiqueFleuriste Vue1 = new VueDetailsBoutiqueFleuriste();
+       Vue1.setVisible(true);
        
        VueConnexion vue4 = new VueConnexion();
        vue4.setVisible(true);
        
-      
+       VueAccueilClient vue2 = new VueAccueilClient();
+       vue2.setVisible(true);
        
+       VuePersonnalisationBouquetClient vue8 = new VuePersonnalisationBouquetClient();
+       vue8.setVisible(true);
+       
+       VueAvisClient vue3 = new VueAvisClient();
+       vue3.setVisible(true);
+ 
        VueDetailsBouquet vue6 = new VueDetailsBouquet();
        vue6.setVisible(true);
        
        VuePanierClient vue7 = new VuePanierClient();
        vue7.setVisible(true);
-       
-       VuePersonnalisationBouquetClient vue8 = new VuePersonnalisationBouquetClient();
-       vue8.setVisible(true);
        */
        
     }

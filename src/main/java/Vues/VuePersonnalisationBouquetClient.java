@@ -4,6 +4,8 @@
  */
 package Vues;
 
+import javax.swing.ImageIcon;
+
 public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
 
     /**
@@ -11,8 +13,28 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
      */
     public VuePersonnalisationBouquetClient() {
         initComponents();
+        
+        initImages();
     }
 
+    
+    void initImages(){
+        ImageIcon originalImage1 = new javax.swing.ImageIcon(getClass().getResource("/images/home.png"));
+        ImageIcon resizedImage1 = new javax.swing.ImageIcon(originalImage1.getImage().getScaledInstance(24, 24, java.awt.Image.SCALE_SMOOTH));
+        LabelAccueil.setIcon(resizedImage1);
+        
+        ImageIcon originalImage2 = new javax.swing.ImageIcon(getClass().getResource("/images/shopping-cart.png"));
+        ImageIcon resizedImage2 = new javax.swing.ImageIcon(originalImage2.getImage().getScaledInstance(24, 24, java.awt.Image.SCALE_SMOOTH));
+        LabelPanier.setIcon(resizedImage2);
+        
+        ImageIcon originalImage3 = new javax.swing.ImageIcon(getClass().getResource("/images/flower-pot.png"));
+        ImageIcon resizedImage3 = new javax.swing.ImageIcon(originalImage3.getImage().getScaledInstance(80, 80, java.awt.Image.SCALE_SMOOTH));
+        Pot1.setIcon(resizedImage3);
+        
+        ImageIcon originalImage4 = new javax.swing.ImageIcon(getClass().getResource("/images/flower-basket.png"));
+        ImageIcon resizedImage4 = new javax.swing.ImageIcon(originalImage4.getImage().getScaledInstance(80, 80, java.awt.Image.SCALE_SMOOTH));
+        Pot2.setIcon(resizedImage4);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -24,29 +46,27 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
 
         PanelPersonnalisation = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
         FleursComboBox = new javax.swing.JComboBox<>();
         PapierComboBox = new javax.swing.JComboBox<>();
         VaseComboBox = new javax.swing.JComboBox<>();
         ScrollPaneDesc = new javax.swing.JScrollPane();
         DescriptionTextArea = new javax.swing.JTextArea();
         ValiderBtn = new javax.swing.JButton();
+        BtnAccueil = new javax.swing.JButton();
+        BtnPanier = new javax.swing.JButton();
+        LabelAccueil = new javax.swing.JLabel();
+        LabelPanier = new javax.swing.JLabel();
+        Pot1 = new javax.swing.JLabel();
+        Pot2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         PanelPersonnalisation.setBackground(new java.awt.Color(226, 240, 203));
-        PanelPersonnalisation.setPreferredSize(new java.awt.Dimension(600, 400));
+        PanelPersonnalisation.setPreferredSize(new java.awt.Dimension(700, 500));
 
         jLabel1.setFont(new java.awt.Font("Liberation Sans", 3, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Personnalisez votre bouquet");
-
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel2.setText("Accueil");
-
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel3.setText("Votre panier");
 
         FleursComboBox.setBackground(new java.awt.Color(255, 245, 215));
         FleursComboBox.setForeground(new java.awt.Color(0, 0, 0));
@@ -73,58 +93,90 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
         ValiderBtn.setForeground(new java.awt.Color(0, 0, 0));
         ValiderBtn.setText("Validez et ajouter au panier");
 
+        BtnAccueil.setBackground(new java.awt.Color(226, 240, 203));
+        BtnAccueil.setForeground(new java.awt.Color(0, 0, 0));
+        BtnAccueil.setText("Accueil");
+
+        BtnPanier.setBackground(new java.awt.Color(226, 240, 203));
+        BtnPanier.setForeground(new java.awt.Color(0, 0, 0));
+        BtnPanier.setText("Votre panier");
+
+        LabelAccueil.setPreferredSize(new java.awt.Dimension(24, 24));
+
+        LabelPanier.setPreferredSize(new java.awt.Dimension(24, 24));
+
+        Pot1.setPreferredSize(new java.awt.Dimension(80, 80));
+
+        Pot2.setPreferredSize(new java.awt.Dimension(80, 80));
+
         javax.swing.GroupLayout PanelPersonnalisationLayout = new javax.swing.GroupLayout(PanelPersonnalisation);
         PanelPersonnalisation.setLayout(PanelPersonnalisationLayout);
         PanelPersonnalisationLayout.setHorizontalGroup(
             PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelPersonnalisationLayout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel1)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelPersonnalisationLayout.createSequentialGroup()
+                .addContainerGap(62, Short.MAX_VALUE)
                 .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PanelPersonnalisationLayout.createSequentialGroup()
-                        .addGap(66, 66, 66)
-                        .addComponent(jLabel2)
-                        .addGap(36, 36, 36))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelPersonnalisationLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel3)
-                        .addContainerGap())))
-            .addGroup(PanelPersonnalisationLayout.createSequentialGroup()
-                .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PanelPersonnalisationLayout.createSequentialGroup()
-                        .addGap(14, 14, 14)
-                        .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(ScrollPaneDesc)
+                        .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(PanelPersonnalisationLayout.createSequentialGroup()
-                                .addComponent(FleursComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(29, 29, 29)
-                                .addComponent(PapierComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(26, 26, 26)
-                                .addComponent(VaseComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(PanelPersonnalisationLayout.createSequentialGroup()
-                        .addGap(173, 173, 173)
-                        .addComponent(ValiderBtn)))
-                .addContainerGap(36, Short.MAX_VALUE))
+                                .addComponent(jLabel1)
+                                .addGap(46, 46, 46)
+                                .addComponent(LabelPanier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(LabelAccueil, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(BtnAccueil)
+                            .addComponent(BtnPanier))
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelPersonnalisationLayout.createSequentialGroup()
+                        .addComponent(FleursComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(36, 36, 36)
+                        .addComponent(PapierComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(49, 49, 49)
+                        .addComponent(VaseComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(58, 58, 58))))
+            .addGroup(PanelPersonnalisationLayout.createSequentialGroup()
+                .addGap(75, 75, 75)
+                .addComponent(ScrollPaneDesc, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(PanelPersonnalisationLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(Pot2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(170, 170, 170)
+                .addComponent(ValiderBtn)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(Pot1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         PanelPersonnalisationLayout.setVerticalGroup(
             PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelPersonnalisationLayout.createSequentialGroup()
-                .addGap(11, 11, 11)
-                .addComponent(jLabel2)
+                .addGap(5, 5, 5)
+                .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(BtnAccueil)
+                    .addComponent(LabelAccueil, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(jLabel3))
+                    .addComponent(BtnPanier)
+                    .addComponent(LabelPanier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(FleursComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(PapierComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(VaseComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addComponent(ScrollPaneDesc, javax.swing.GroupLayout.DEFAULT_SIZE, 185, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
-                .addComponent(ValiderBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(27, 27, 27))
+                    .addComponent(VaseComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(FleursComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(ScrollPaneDesc, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PanelPersonnalisationLayout.createSequentialGroup()
+                        .addComponent(ValiderBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(91, 91, 91))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelPersonnalisationLayout.createSequentialGroup()
+                        .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(Pot2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Pot1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(23, 23, 23))))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -142,15 +194,19 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BtnAccueil;
+    private javax.swing.JButton BtnPanier;
     private javax.swing.JTextArea DescriptionTextArea;
     private javax.swing.JComboBox<String> FleursComboBox;
+    private javax.swing.JLabel LabelAccueil;
+    private javax.swing.JLabel LabelPanier;
     private javax.swing.JPanel PanelPersonnalisation;
     private javax.swing.JComboBox<String> PapierComboBox;
+    private javax.swing.JLabel Pot1;
+    private javax.swing.JLabel Pot2;
     private javax.swing.JScrollPane ScrollPaneDesc;
     private javax.swing.JButton ValiderBtn;
     private javax.swing.JComboBox<String> VaseComboBox;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     // End of variables declaration//GEN-END:variables
 }

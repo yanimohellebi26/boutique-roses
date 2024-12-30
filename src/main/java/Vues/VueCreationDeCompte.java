@@ -4,7 +4,7 @@
  */
 package Vues;
 
-import javax.swing.ImageIcon;
+import javax.swing.*;
 
 public class VueCreationDeCompte extends javax.swing.JFrame {
     
@@ -33,7 +33,43 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
         Pots.setIcon(resizedImage2);
     }
     
-    // Ajouter les stickers
+    // Méthode pour tester si l'utilisateur a entrer son Email
+    boolean EmailVide(){
+        return EmailTextField.getText().trim().isEmpty() || EmailTextField.getText().equals("E-mail") ;
+    }
+    
+    // Méthode pour tester si l'utilisateur a entrer son Nom
+    boolean NomVide(){
+        return NomTextField.getText().trim().isEmpty() || NomTextField.getText().equals("Nom");
+    }
+    
+    // Méthode pour tester si l'utilisateur a entrer son Prénom
+    boolean PrenomVide(){
+         return PrenomTextField.getText().trim().isEmpty() || PrenomTextField.getText().equals("Prénom");
+    }
+    
+    // Méthode pour tester si l'utilisateur a entrer son Mot de passe
+    boolean MDPVide(){¨r
+        String mdp = new String(MDPField.getPassword()).trim();
+        return mdp.isEmpty() || mdp.equals("motdepasse");
+    }
+    
+    boolean CheckFleuriste(){
+        return FleuristeCheckBox.isSelected();
+    }
+    
+    boolean CheckClient(){
+        return ClientCheckBox.isSelected();
+    }
+    
+    void resetAll(){
+        EmailTextField.setText("E-mail");
+        NomTextField.setText("Nom");
+        PrenomTextField.setText("Prénom");
+        MDPField.setText("motdepasse");
+        FleuristeCheckBox.setSelected(false);
+        ClientCheckBox.setSelected(false);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -48,7 +84,6 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
         EmailTextField = new javax.swing.JTextField();
         NomTextField = new javax.swing.JTextField();
         PrenomTextField = new javax.swing.JTextField();
-        MDPTextField = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         FleuristeCheckBox = new javax.swing.JCheckBox();
@@ -62,6 +97,7 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
         Fleur3 = new javax.swing.JLabel();
         Fleur4 = new javax.swing.JLabel();
         Pots = new javax.swing.JLabel();
+        MDPField = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -71,25 +107,12 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
 
         EmailTextField.setBackground(new java.awt.Color(255, 255, 255));
         EmailTextField.setText("E-mail");
-        EmailTextField.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                EmailTextFieldActionPerformed(evt);
-            }
-        });
 
         NomTextField.setBackground(new java.awt.Color(255, 255, 255));
         NomTextField.setText("Nom");
 
         PrenomTextField.setBackground(new java.awt.Color(255, 255, 255));
         PrenomTextField.setText("Prénom");
-        PrenomTextField.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                PrenomTextFieldActionPerformed(evt);
-            }
-        });
-
-        MDPTextField.setBackground(new java.awt.Color(255, 255, 255));
-        MDPTextField.setText("Mot de passe");
 
         jLabel1.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
@@ -110,34 +133,48 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
         CreerCompteBtn.setBackground(new java.awt.Color(226, 240, 203));
         CreerCompteBtn.setForeground(new java.awt.Color(0, 0, 0));
         CreerCompteBtn.setText("Créer un compte");
+        CreerCompteBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CreerCompteBtnActionPerformed(evt);
+            }
+        });
 
         AnnulerBtn.setBackground(new java.awt.Color(245, 245, 245));
         AnnulerBtn.setForeground(new java.awt.Color(0, 0, 0));
         AnnulerBtn.setText("Annuler");
+        AnnulerBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AnnulerBtnActionPerformed(evt);
+            }
+        });
 
         ConnecterBtn.setBackground(new java.awt.Color(245, 245, 245));
         ConnecterBtn.setForeground(new java.awt.Color(0, 0, 0));
         ConnecterBtn.setText("Connectez-vous ici");
+        ConnecterBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ConnecterBtnActionPerformed(evt);
+            }
+        });
 
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Vous avez déjà un compte ? ");
 
-        Fleur1.setText("jLabel5");
         Fleur1.setMaximumSize(new java.awt.Dimension(40, 40));
         Fleur1.setMinimumSize(new java.awt.Dimension(40, 40));
         Fleur1.setPreferredSize(new java.awt.Dimension(30, 30));
 
-        Fleur2.setText("jLabel5");
         Fleur2.setPreferredSize(new java.awt.Dimension(30, 30));
 
-        Fleur3.setText("jLabel6");
         Fleur3.setPreferredSize(new java.awt.Dimension(30, 30));
 
-        Fleur4.setText("jLabel7");
         Fleur4.setPreferredSize(new java.awt.Dimension(30, 30));
 
-        Pots.setText("jLabel8");
         Pots.setPreferredSize(new java.awt.Dimension(100, 100));
+
+        MDPField.setBackground(new java.awt.Color(255, 255, 255));
+        MDPField.setText("motdepasse");
+        MDPField.setPreferredSize(new java.awt.Dimension(200, 30));
 
         javax.swing.GroupLayout PanelCreationDeCompteLayout = new javax.swing.GroupLayout(PanelCreationDeCompte);
         PanelCreationDeCompte.setLayout(PanelCreationDeCompteLayout);
@@ -151,34 +188,28 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelCreationDeCompteLayout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(Fleur2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(32, 32, 32)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PanelCreationDeCompteLayout.createSequentialGroup()
-                        .addComponent(NomTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(PanelCreationDeCompteLayout.createSequentialGroup()
-                        .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(MDPTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(EmailTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(PrenomTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(EmailTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(Pots, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(20, 20, 20))))
+                        .addGap(20, 20, 20))
+                    .addGroup(PanelCreationDeCompteLayout.createSequentialGroup()
+                        .addComponent(NomTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelCreationDeCompteLayout.createSequentialGroup()
-                .addGap(12, 12, 12)
                 .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PanelCreationDeCompteLayout.createSequentialGroup()
-                        .addComponent(CreerCompteBtn)
-                        .addGap(18, 18, 18)
-                        .addComponent(AnnulerBtn))
-                    .addGroup(PanelCreationDeCompteLayout.createSequentialGroup()
+                        .addGap(12, 12, 12)
                         .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(Fleur3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(Fleur4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelCreationDeCompteLayout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addComponent(PrenomTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jLabel2))
                             .addGroup(PanelCreationDeCompteLayout.createSequentialGroup()
                                 .addComponent(ClientCheckBox)
@@ -189,7 +220,16 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
                                 .addComponent(FleuristeCheckBox)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 210, Short.MAX_VALUE)
                                 .addComponent(jLabel4)
-                                .addGap(31, 31, 31)))))
+                                .addGap(31, 31, 31))
+                            .addGroup(PanelCreationDeCompteLayout.createSequentialGroup()
+                                .addComponent(MDPField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE))))
+                    .addGroup(PanelCreationDeCompteLayout.createSequentialGroup()
+                        .addGap(38, 38, 38)
+                        .addComponent(CreerCompteBtn)
+                        .addGap(34, 34, 34)
+                        .addComponent(AnnulerBtn)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addGap(93, 93, 93))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelCreationDeCompteLayout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
@@ -202,12 +242,12 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
                 .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PanelCreationDeCompteLayout.createSequentialGroup()
                         .addGap(40, 40, 40)
-                        .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(EmailTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(Fleur1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(Pots, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(NomTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Fleur2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(5, 5, 5)
@@ -219,8 +259,8 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
                         .addComponent(PrenomTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(jLabel2)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
-                .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(MDPTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(MDPField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Fleur4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(31, 31, 31)
                 .addGroup(PanelCreationDeCompteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -251,13 +291,51 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void PrenomTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PrenomTextFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_PrenomTextFieldActionPerformed
+    private void CreerCompteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreerCompteBtnActionPerformed
+        if(EmailVide()){
+            JOptionPane.showMessageDialog(PanelCreationDeCompte, "Vous n'avez pas entrer votre E-MAIL");
+        }
+        
+        if(NomVide()){
+            JOptionPane.showMessageDialog(PanelCreationDeCompte, "Vous n'avez pas entrer votre NOM");
+        }
+        
+        if(PrenomVide()){
+            JOptionPane.showMessageDialog(PanelCreationDeCompte, "Vous n'avez pas entrer votre PRÉNOM");
+        }
+        
+        if(MDPVide()){
+            JOptionPane.showMessageDialog(PanelCreationDeCompte, "Vous n'avez pas entrer un MOT DE PASSE");
+        }
+        
+        if(!CheckFleuriste() && !CheckClient()){
+            JOptionPane.showMessageDialog(PanelCreationDeCompte, "Choisissez si vous êtes fleuriste ou client");
+        }
+        
+        if(!EmailVide() && !NomVide() && !PrenomVide() && !MDPVide() && CheckFleuriste()){
+            this.setVisible(false);
+            VueDetailsBoutiqueFleuriste vue = new VueDetailsBoutiqueFleuriste();
+            vue.setVisible(true);
+        }
+        
+        if(!EmailVide() && !NomVide() && !PrenomVide() && !MDPVide() && CheckClient()){
+            this.setVisible(false);
+            VueAccueilClient vue = new VueAccueilClient();
+            vue.setVisible(true);
+        }
+        
+    }//GEN-LAST:event_CreerCompteBtnActionPerformed
 
-    private void EmailTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EmailTextFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_EmailTextFieldActionPerformed
+    private void AnnulerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AnnulerBtnActionPerformed
+        resetAll();
+    }//GEN-LAST:event_AnnulerBtnActionPerformed
+
+    private void ConnecterBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ConnecterBtnActionPerformed
+        resetAll();
+        this.setVisible(false);
+        VueConnexion vue = new VueConnexion();
+        vue.setVisible(true);
+    }//GEN-LAST:event_ConnecterBtnActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -271,7 +349,7 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
     private javax.swing.JLabel Fleur3;
     private javax.swing.JLabel Fleur4;
     private javax.swing.JCheckBox FleuristeCheckBox;
-    private javax.swing.JTextField MDPTextField;
+    private javax.swing.JPasswordField MDPField;
     private javax.swing.JTextField NomTextField;
     private javax.swing.JPanel PanelCreationDeCompte;
     private javax.swing.JLabel Pots;
