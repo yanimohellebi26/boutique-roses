@@ -1,95 +1,60 @@
 package services;
 
+import dao.UtilisateurDAO;
 import model.Utilisateur;
 import model.Client;
 import model.Fleuriste;
 
-import java.util.ArrayList;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 import java.util.List;
 
 public class GestionUtilisateurs {
-    private List<Utilisateur> utilisateurs;
+    private UtilisateurDAO utilisateurDAO;
 
     // Constructeur
-    public GestionUtilisateurs() {
-        this.utilisateurs = new ArrayList<>();
+    public GestionUtilisateurs(UtilisateurDAO utilisateurDAO) {
+        this.utilisateurDAO = utilisateurDAO;
     }
 
     // Ajouter un utilisateur
-    public void ajouterUtilisateur(Utilisateur utilisateur) {
-        if (utilisateur == null) {
-            throw new IllegalArgumentException("L'utilisateur ne peut pas être null.");
-        }
-        utilisateurs.add(utilisateur);
+    public void ajouterUtilisateur(Utilisateur utilisateur) throws SQLException {
+        utilisateurDAO.ajouterUtilisateur(utilisateur);
     }
 
     // Supprimer un utilisateur par ID
-    public void supprimerUtilisateur(int id) {
-        utilisateurs.removeIf(utilisateur -> utilisateur.getId() == id);
+    public void supprimerUtilisateur(int id) throws SQLException {
+        utilisateurDAO.supprimerUtilisateur(id);
     }
 
     // Mettre à jour un utilisateur
-    public void mettreAJourUtilisateur(Utilisateur utilisateur) {
-        for (int i = 0; i < utilisateurs.size(); i++) {
-            if (utilisateurs.get(i).getId() == utilisateur.getId()) {
-                utilisateurs.set(i, utilisateur);
-                return;
-            }
-        }
-        throw new IllegalArgumentException("Utilisateur avec ID " + utilisateur.getId() + " non trouvé.");
+    public void mettreAJourUtilisateur(Utilisateur utilisateur) throws SQLException {
+        utilisateurDAO.mettreAJourUtilisateur(utilisateur);
     }
 
     // Rechercher un utilisateur par ID
-    public Utilisateur rechercherUtilisateurParId(int id) {
-        for (Utilisateur utilisateur : utilisateurs) {
-            if (utilisateur.getId() == id) {
-                return utilisateur;
-            }
-        }
-        return null;
+    public Utilisateur rechercherUtilisateurParId(int id) throws SQLException {
+        return utilisateurDAO.obtenirUtilisateurParId(id);
     }
 
     // Rechercher des utilisateurs par nom
-    public List<Utilisateur> rechercherUtilisateursParNom(String nom) {
-        List<Utilisateur> resultats = new ArrayList<>();
-        for (Utilisateur utilisateur : utilisateurs) {
-            if (utilisateur.getNom().equalsIgnoreCase(nom)) {
-                resultats.add(utilisateur);
-            }
-        }
-        return resultats;
+    public List<Utilisateur> rechercherUtilisateursParNom(String nom) throws SQLException {
+        return utilisateurDAO.obtenirUtilisateursParNom(nom);
     }
 
     // Rechercher des clients par préférence
-    public List<Client> rechercherClientsParPreference(String preference) {
-        List<Client> resultats = new ArrayList<>();
-        for (Utilisateur utilisateur : utilisateurs) {
-            if (utilisateur instanceof Client) {
-                Client client = (Client) utilisateur;
-                if (client.getPreferences().equalsIgnoreCase(preference)) {
-                    resultats.add(client);
-                }
-            }
-        }
-        return resultats;
+    public List<Client> rechercherClientsParPreference(String preference) throws SQLException {
+        return utilisateurDAO.obtenirClientsParPreference(preference);
     }
 
     // Rechercher des fleuristes par boutique
-    public List<Fleuriste> rechercherFleuristesParBoutique(String boutique) {
-        List<Fleuriste> resultats = new ArrayList<>();
-        for (Utilisateur utilisateur : utilisateurs) {
-            if (utilisateur instanceof Fleuriste) {
-                Fleuriste fleuriste = (Fleuriste) utilisateur;
-                if (fleuriste.getBoutique().equalsIgnoreCase(boutique)) {
-                    resultats.add(fleuriste);
-                }
-            }
-        }
-        return resultats;
+    public List<Fleuriste> rechercherFleuristesParBoutique(String boutique) throws SQLException {
+        return utilisateurDAO.obtenirFleuristesParBoutique(boutique);
     }
 
     // Obtenir la liste de tous les utilisateurs
-    public List<Utilisateur> getTousLesUtilisateurs() {
-        return new ArrayList<>(utilisateurs);
+    public List<Utilisateur> getTousLesUtilisateurs() throws SQLException {
+        return utilisateurDAO.obtenirTousLesUtilisateurs();
     }
 }

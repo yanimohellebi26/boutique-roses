@@ -2,7 +2,7 @@ package model;
 
 // Classe Client qui hérite de Utilisateur
 public class Client extends Utilisateur {
-    private String preferences; // Les préférences du client pour les fleurs
+    private String preferences; // Les préférences du client
 
     // Constructeur par défaut
     public Client() {

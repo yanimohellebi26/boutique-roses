@@ -1,24 +1,43 @@
 package model;
 
+import dao.UtilisateurDAO;
+import services.GestionUtilisateurs;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
 public class Main {
     public static void main(String[] args) {
-        Bouquet bouquet = new Bouquet("Bouquet de printemps", "Un bouquet coloré pour célébrer le printemps");
-        bouquet.ajouterFleur(new Rose());
-        bouquet.ajouterFleur(new Tulipe());
-        bouquet.ajouterFleur(new Lys());
-        bouquet.ajouterFleur(new Orchidee());
-        bouquet.ajouterFleur(new Marguerite());
-        bouquet.ajouterFleur(new Pivoine());
-        bouquet.ajouterFleur(new Jasmin());
-        bouquet.ajouterFleur(new Lavande());
-        bouquet.ajouterFleur(new Chrysanthème());
-        bouquet.ajouterFleur(new Gerbera());
+        String url = "jdbc:sqlite:utilisateurs.db";
 
-        Panier panier = new Panier();
-        panier.ajouterArticle(bouquet);
-        panier.ajouterArticle(new Produit(1, "Engrais", "Engrais pour fleurs", 5.0, 2, "Jardinage"));
-        panier.ajouterArticle(new Produit(2, "Vase", "Vase en verre", 10.0, 1, "Décoration"));
+        try (Connection connection = DriverManager.getConnection(url)) {
+            UtilisateurDAO utilisateurDAO = new UtilisateurDAO(connection);
+            GestionUtilisateurs gestionUtilisateurs = new GestionUtilisateurs(utilisateurDAO);
 
-        System.out.println(panier);
+            // Créer la table utilisateurs
+            utilisateurDAO.creerTableUtilisateurs();
+
+            // Ajouter un client (inscription)
+            Utilisateur client = new Client(1, "Dupont", "Jean", "jean.dupont@example.com", "password123", "123 Rue de la Fleur", "Roses");
+            gestionUtilisateurs.ajouterUtilisateur(client);
+            System.out.println("Client ajouté avec succès !");
+
+            // Ajouter un fleuriste (inscription)
+            Utilisateur fleuriste = new Fleuriste(2, "Martin", "Pierre", "pierre.martin@example.com", "password456", "456 Rue des Fleurs", "La Belle Fleur");
+            gestionUtilisateurs.ajouterUtilisateur(fleuriste);
+            System.out.println("Fleuriste ajouté avec succès !");
+
+            // Vérifier les informations de connexion (connexion)
+            Utilisateur utilisateurConnecte = utilisateurDAO.obtenirUtilisateurParEmailEtMotDePasse("jean.dupont@example.com", "password123");
+            if (utilisateurConnecte != null) {
+                System.out.println("Connexion réussie : " + utilisateurConnecte);
+            } else {
+                System.out.println("Email ou mot de passe incorrect");
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            System.out.println("Erreur de connexion à la base de données : " + ex.getMessage());
+        }
     }
 }
