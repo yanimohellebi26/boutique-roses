@@ -1,19 +1,24 @@
 package model;
 
-public class Produit extends Article {
+public class Produit implements Article {
     private int id;                // Identifiant unique de la fleur
+    private String nom;
+    private String description;
+    private double prix;
     private int quantite;          // Quantité disponible en stock
     private String categorie;      // Catégorie (ex: "Roses", "Plantes", "Bouquets")
 
     // Constructeur par défaut
     public Produit() {
-        super("", "", 0.0);
+        this(0, "", "", 0.0, 0, "");
     }
 
     // Constructeur avec paramètres
     public Produit(int id, String nom, String description, double prix, int quantite, String categorie) {
-        super(nom, description, prix);
         this.id = id;
+        this.nom = nom;
+        this.description = description;
+        this.prix = prix;
         this.quantite = quantite;
         this.categorie = categorie;
     }
@@ -25,6 +30,30 @@ public class Produit extends Article {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public double getPrix() {
+        return prix;
+    }
+
+    public void setPrix(double prix) {
+        this.prix = prix;
     }
 
     public int getQuantite() {
@@ -48,9 +77,9 @@ public class Produit extends Article {
     public String toString() {
         return "Produit{" +
                 "id=" + id +
-                ", nom='" + getNom() + '\'' +
-                ", description='" + getDescription() + '\'' +
-                ", prix=" + getPrix() +
+                ", nom='" + nom + '\'' +
+                ", description='" + description + '\'' +
+                ", prix=" + prix +
                 ", quantite=" + quantite +
                 ", categorie='" + categorie + '\'' +
                 '}';
@@ -69,9 +98,9 @@ public class Produit extends Article {
         this.quantite -= quantiteVendue;
     }
 
-    // Implémentation de la méthode abstraite pour calculer le prix total
+    // Implémentation de la méthode pour calculer le prix total
     @Override
     public double calculerPrixTotal() {
-        return getPrix() * quantite;
+        return prix * quantite;
     }
 }

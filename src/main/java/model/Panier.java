@@ -3,7 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Panier {
+public class Panier implements Article {
     private List<Article> articles;
 
     // Constructeur
@@ -30,6 +30,7 @@ public class Panier {
     }
 
     // Calculer le prix total du panier
+    @Override
     public double calculerPrixTotal() {
         double total = 0;
         for (Article article : articles) {
@@ -47,5 +48,20 @@ public class Panier {
         }
         sb.append("Prix total : ").append(calculerPrixTotal()).append(" €");
         return sb.toString();
+    }
+
+    @Override
+    public String getNom() {
+        return "Panier";
+    }
+
+    @Override
+    public String getDescription() {
+        return "Panier contenant des articles divers";
+    }
+
+    @Override
+    public double getPrix() {
+        return calculerPrixTotal();
     }
 }

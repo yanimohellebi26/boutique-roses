@@ -1,83 +1,61 @@
 package model;
-import java.util.HashMap;
-import java.util.Map;
 
-public class Bouquet {
-    // Map pour stocker les fleurs et leurs quantités
-    private Map<Produit, Integer> fleurs;
-    private String nom; // Nom du bouquet
-    private String description; // Description du bouquet
+import java.util.ArrayList;
+import java.util.List;
 
-    // Constructeur
+public class Bouquet implements Article {
+    private String nom;
+    private String description;
+    private List<Fleur> fleurs;
+
     public Bouquet(String nom, String description) {
         this.nom = nom;
         this.description = description;
-        this.fleurs = new HashMap<>();
+        this.fleurs = new ArrayList<>();
     }
 
-    // Ajouter une fleur au bouquet
-    public void ajouterFleur(Produit fleur, int quantite) {
-        if (fleur == null || quantite <= 0) {
-            throw new IllegalArgumentException("Fleur invalide ou quantité incorrecte.");
+    public void ajouterFleur(Fleur fleur) {
+        if (fleur == null) {
+            throw new IllegalArgumentException("Fleur invalide.");
         }
-        // Si la fleur est déjà dans le bouquet, on met à jour la quantité
-        fleurs.put(fleur, fleurs.getOrDefault(fleur, 0) + quantite);
+        fleurs.add(fleur);
     }
 
-    // Supprimer une fleur du bouquet
-    public void supprimerFleur(Produit fleur) {
-        if (fleur != null && fleurs.containsKey(fleur)) {
-            fleurs.remove(fleur);
-        }
+    public void supprimerFleur(Fleur fleur) {
+        fleurs.remove(fleur);
     }
 
-    // Obtenir la liste des fleurs dans le bouquet
-    public Map<Produit, Integer> getFleurs() {
-        return new HashMap<>(fleurs); // Retourne une copie pour protéger les données
-    }
-
-    // Calculer le prix total du bouquet
-    public double calculerPrixTotal() {
-        double total = 0;
-        for (Map.Entry<Produit, Integer> entry : fleurs.entrySet()) {
-            total += entry.getKey().getPrix() * entry.getValue();
-        }
-        return total;
-    }
-
-    // Obtenir le nom du bouquet
+    @Override
     public String getNom() {
         return nom;
     }
 
-    // Définir le nom du bouquet
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
-
-    // Obtenir la description du bouquet
+    @Override
     public String getDescription() {
         return description;
     }
 
-    // Définir la description du bouquet
-    public void setDescription(String description) {
-        this.description = description;
+    @Override
+    public double getPrix() {
+        return calculerPrixTotal();
     }
 
-    // Affichage du contenu du bouquet
+    @Override
+    public double calculerPrixTotal() {
+        double total = 0;
+        for (Fleur fleur : fleurs) {
+            total += fleur.calculerPrixTotal();
+        }
+        return total;
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder("Bouquet : " + nom + "\n");
         sb.append(description).append("\n");
         sb.append("Contenu du bouquet :\n");
-        for (Map.Entry<Produit, Integer> entry : fleurs.entrySet()) {
-            sb.append(entry.getKey().getNom())
-              .append(" x ")
-              .append(entry.getValue())
-              .append(" (")
-              .append(entry.getKey().getPrix())
-              .append(" € chacun)\n");
+        for (Fleur fleur : fleurs) {
+            sb.append(fleur.toString()).append("\n");
         }
         sb.append("Prix total : ").append(calculerPrixTotal()).append(" €");
         return sb.toString();
