@@ -4,10 +4,19 @@
  */
 package Vues;
 
+import dao.UtilisateurDAO;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.ImageIcon;
+import model.Utilisateur;
+import services.GestionUtilisateurs;
 
 public class VueConnexion extends javax.swing.JFrame {
 
+    String url = "jdbc:sqlite:utilisateurs.db";
     /**
      * Creates new form VueConnexion
      */
@@ -18,11 +27,19 @@ public class VueConnexion extends javax.swing.JFrame {
     }
     
     
-    void initImages(){
+    private void initImages(){
         ImageIcon originalImage1 = new javax.swing.ImageIcon(getClass().getResource("/images/street-market.png"));
         ImageIcon resizedImage1 = new javax.swing.ImageIcon(originalImage1.getImage().getScaledInstance(300, 300, java.awt.Image.SCALE_SMOOTH));
         FlowerShopLabel.setIcon(resizedImage1);
        
+    }
+    
+    private String getEmail(){
+        return EmailTextField.getText();
+    }
+    
+    private String getMDP(){
+        return new String(MDPField.getPassword());
     }
 
     /**
@@ -37,13 +54,13 @@ public class VueConnexion extends javax.swing.JFrame {
         PannelConnexion = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         EmailTextField = new javax.swing.JTextField();
-        MDPTextField = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        ConnecterBtn = new javax.swing.JButton();
+        CreerCptBtn = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         FlowerShopLabel = new javax.swing.JLabel();
+        MDPField = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -57,16 +74,18 @@ public class VueConnexion extends javax.swing.JFrame {
         EmailTextField.setBackground(new java.awt.Color(255, 255, 255));
         EmailTextField.setForeground(new java.awt.Color(0, 0, 0));
 
-        MDPTextField.setBackground(new java.awt.Color(255, 255, 255));
-        MDPTextField.setForeground(new java.awt.Color(0, 0, 0));
+        ConnecterBtn.setBackground(new java.awt.Color(226, 240, 203));
+        ConnecterBtn.setForeground(new java.awt.Color(0, 0, 0));
+        ConnecterBtn.setText("Se connecter");
+        ConnecterBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ConnecterBtnActionPerformed(evt);
+            }
+        });
 
-        jButton1.setBackground(new java.awt.Color(226, 240, 203));
-        jButton1.setForeground(new java.awt.Color(0, 0, 0));
-        jButton1.setText("Se connecter");
-
-        jButton2.setBackground(new java.awt.Color(245, 245, 245));
-        jButton2.setForeground(new java.awt.Color(0, 0, 0));
-        jButton2.setText("Créez-en un ici");
+        CreerCptBtn.setBackground(new java.awt.Color(245, 245, 245));
+        CreerCptBtn.setForeground(new java.awt.Color(0, 0, 0));
+        CreerCptBtn.setText("Créez-en un ici");
 
         jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("E-mail");
@@ -80,6 +99,10 @@ public class VueConnexion extends javax.swing.JFrame {
 
         FlowerShopLabel.setPreferredSize(new java.awt.Dimension(300, 300));
 
+        MDPField.setBackground(new java.awt.Color(255, 255, 255));
+        MDPField.setText("motdepasse");
+        MDPField.setPreferredSize(new java.awt.Dimension(269, 39));
+
         javax.swing.GroupLayout PannelConnexionLayout = new javax.swing.GroupLayout(PannelConnexion);
         PannelConnexion.setLayout(PannelConnexionLayout);
         PannelConnexionLayout.setHorizontalGroup(
@@ -90,24 +113,24 @@ public class VueConnexion extends javax.swing.JFrame {
                         .addGap(33, 33, 33)
                         .addGroup(PannelConnexionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel3)
-                            .addComponent(MDPTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(EmailTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel2)))
+                            .addComponent(jLabel2)
+                            .addComponent(MDPField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(PannelConnexionLayout.createSequentialGroup()
                         .addGap(248, 248, 248)
                         .addComponent(jLabel1)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(PannelConnexionLayout.createSequentialGroup()
+                .addContainerGap(267, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PannelConnexionLayout.createSequentialGroup()
                 .addGroup(PannelConnexionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PannelConnexionLayout.createSequentialGroup()
                         .addGap(43, 43, 43)
                         .addComponent(jLabel4))
                     .addGroup(PannelConnexionLayout.createSequentialGroup()
                         .addGap(57, 57, 57)
-                        .addComponent(jButton2))
+                        .addComponent(CreerCptBtn))
                     .addGroup(PannelConnexionLayout.createSequentialGroup()
                         .addGap(107, 107, 107)
-                        .addComponent(jButton1)))
+                        .addComponent(ConnecterBtn)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 137, Short.MAX_VALUE)
                 .addComponent(FlowerShopLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(39, 39, 39))
@@ -126,13 +149,13 @@ public class VueConnexion extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(jLabel3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(MDPTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
+                        .addComponent(MDPField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(33, 33, 33)
+                        .addComponent(ConnecterBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 55, Short.MAX_VALUE)
                         .addComponent(jLabel4)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton2)
+                        .addComponent(CreerCptBtn)
                         .addGap(95, 95, 95))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PannelConnexionLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -157,14 +180,39 @@ public class VueConnexion extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void ConnecterBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ConnecterBtnActionPerformed
+        String email = this.getEmail();
+        String mdp = this.getMDP();
+        try (Connection connection = DriverManager.getConnection(url)) {
+            UtilisateurDAO utilisateurDAO = new UtilisateurDAO(connection);
+            GestionUtilisateurs gestionUtilisateurs = new GestionUtilisateurs(utilisateurDAO);
+            
+            Utilisateur utilisateurConnecte = utilisateurDAO.obtenirUtilisateurParEmailEtMotDePasse(email, mdp);
+            
+            // Tester si l'utilisateur et client ou fleuriste
+            if (utilisateurConnecte != null) {
+                System.out.println("Connexion réussie : " + utilisateurConnecte);
+            } else {
+                System.out.println("Email ou mot de passe incorrect");
+            }
+            
+        }catch(SQLException ex){
+            System.out.println("Erreur de connexion à la base de données : " + ex.getMessage());
+        }
+
+        
+        
+        
+    }//GEN-LAST:event_ConnecterBtnActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton ConnecterBtn;
+    private javax.swing.JButton CreerCptBtn;
     private javax.swing.JTextField EmailTextField;
     private javax.swing.JLabel FlowerShopLabel;
-    private javax.swing.JTextField MDPTextField;
+    private javax.swing.JPasswordField MDPField;
     private javax.swing.JPanel PannelConnexion;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
