@@ -5,3 +5,6 @@ public class Tulipe extends FleurAbstraite {
         super("Tulipe", "Tulipe jaune éclatante", 1.5);
     }
 }
+
+
+

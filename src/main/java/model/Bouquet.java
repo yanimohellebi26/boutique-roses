@@ -20,6 +20,7 @@ public class Bouquet implements Article {
         }
         fleurs.add(fleur);
     }
+    
 
     public void supprimerFleur(Fleur fleur) {
         fleurs.remove(fleur);
