@@ -6,6 +6,7 @@ package Vues;
 
 public class VueDetailsBouquet extends javax.swing.JFrame {
 
+    // Ajouter un controleur
     /**
      * Creates new form VueDetailsBouquet
      */
@@ -33,6 +34,7 @@ public class VueDetailsBouquet extends javax.swing.JFrame {
         Fleuriste = new javax.swing.JLabel();
         Prix = new javax.swing.JLabel();
         Nom = new javax.swing.JLabel();
+        ImageLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -44,15 +46,30 @@ public class VueDetailsBouquet extends javax.swing.JFrame {
         DescriptionTextArea.setRows(5);
         jScrollPane1.setViewportView(DescriptionTextArea);
 
+        FleuristeLabel.setPreferredSize(new java.awt.Dimension(50, 18));
+
+        PrixLabel.setPreferredSize(new java.awt.Dimension(50, 18));
+
         NomBouquetLabel.setToolTipText("");
+        NomBouquetLabel.setPreferredSize(new java.awt.Dimension(50, 18));
 
         RetourBtn.setBackground(new java.awt.Color(245, 245, 245));
         RetourBtn.setForeground(new java.awt.Color(0, 0, 0));
         RetourBtn.setText("Retour");
+        RetourBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RetourBtnActionPerformed(evt);
+            }
+        });
 
         AcheterBtn.setBackground(new java.awt.Color(255, 227, 227));
         AcheterBtn.setForeground(new java.awt.Color(0, 0, 0));
         AcheterBtn.setText("Acheter");
+        AcheterBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AcheterBtnActionPerformed(evt);
+            }
+        });
 
         Fleuriste.setForeground(new java.awt.Color(0, 0, 0));
         Fleuriste.setText("Fleuriste :");
@@ -63,35 +80,42 @@ public class VueDetailsBouquet extends javax.swing.JFrame {
         Nom.setForeground(new java.awt.Color(0, 0, 0));
         Nom.setText("Nom :");
 
+        ImageLabel.setPreferredSize(new java.awt.Dimension(160, 160));
+
         javax.swing.GroupLayout PanelDetailsBouquetLayout = new javax.swing.GroupLayout(PanelDetailsBouquet);
         PanelDetailsBouquet.setLayout(PanelDetailsBouquetLayout);
         PanelDetailsBouquetLayout.setHorizontalGroup(
             PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
-                .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
-                        .addGap(26, 26, 26)
-                        .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
-                                .addComponent(Fleuriste)
-                                .addGap(18, 18, 18)
-                                .addComponent(FleuristeLabel))
-                            .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
-                                .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(Nom)
-                                    .addComponent(Prix))
-                                .addGap(18, 18, 18)
-                                .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(NomBouquetLabel)
-                                    .addComponent(PrixLabel)))))
-                    .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
-                        .addGap(65, 65, 65)
-                        .addComponent(AcheterBtn)
-                        .addGap(56, 56, 56)
-                        .addComponent(RetourBtn)))
-                .addContainerGap(75, Short.MAX_VALUE))
+            .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
+                    .addGap(26, 26, 26)
+                    .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
+                            .addComponent(Fleuriste)
+                            .addGap(18, 18, 18)
+                            .addComponent(FleuristeLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGap(0, 0, Short.MAX_VALUE))
+                        .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
+                            .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(Nom)
+                                .addComponent(Prix))
+                            .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
+                                    .addGap(18, 18, 18)
+                                    .addComponent(PrixLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(NomBouquetLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
+                .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
+                    .addGap(65, 65, 65)
+                    .addComponent(AcheterBtn)
+                    .addGap(56, 56, 56)
+                    .addComponent(RetourBtn)
+                    .addContainerGap()))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelDetailsBouquetLayout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(ImageLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(17, 17, 17))
         );
@@ -99,19 +123,21 @@ public class VueDetailsBouquet extends javax.swing.JFrame {
             PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelDetailsBouquetLayout.createSequentialGroup()
                 .addGap(26, 26, 26)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 163, Short.MAX_VALUE)
+                    .addComponent(ImageLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(32, 32, 32)
                 .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Nom)
-                    .addComponent(NomBouquetLabel))
+                    .addComponent(NomBouquetLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Prix)
-                    .addComponent(PrixLabel))
+                .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(Prix, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(PrixLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Fleuriste)
-                    .addComponent(FleuristeLabel))
+                .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(Fleuriste, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(FleuristeLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
                 .addGroup(PanelDetailsBouquetLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(AcheterBtn)
@@ -123,7 +149,7 @@ public class VueDetailsBouquet extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(PanelDetailsBouquet, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+            .addComponent(PanelDetailsBouquet, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -133,11 +159,26 @@ public class VueDetailsBouquet extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void AcheterBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AcheterBtnActionPerformed
+        // Mettre à jour le panier 
+    }//GEN-LAST:event_AcheterBtnActionPerformed
+
+    private void RetourBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RetourBtnActionPerformed
+        // Effacer l'image
+        FleuristeLabel.setText("");
+        NomBouquetLabel.setText("");
+        PrixLabel.setText("");
+        this.setVisible(false);
+        VueAccueilClient vue = new VueAccueilClient();
+        vue.setVisible(true);
+    }//GEN-LAST:event_RetourBtnActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AcheterBtn;
     private javax.swing.JTextArea DescriptionTextArea;
     private javax.swing.JLabel Fleuriste;
     private javax.swing.JLabel FleuristeLabel;
+    private javax.swing.JLabel ImageLabel;
     private javax.swing.JLabel Nom;
     private javax.swing.JLabel NomBouquetLabel;
     private javax.swing.JPanel PanelDetailsBouquet;

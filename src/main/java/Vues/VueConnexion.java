@@ -41,7 +41,11 @@ public class VueConnexion extends javax.swing.JFrame {
     private String getMDP(){
         return new String(MDPField.getPassword());
     }
-
+    
+    private void resetAll() {
+        EmailTextField.setText("");
+        MDPField.setText("motdepasse");
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -86,6 +90,11 @@ public class VueConnexion extends javax.swing.JFrame {
         CreerCptBtn.setBackground(new java.awt.Color(245, 245, 245));
         CreerCptBtn.setForeground(new java.awt.Color(0, 0, 0));
         CreerCptBtn.setText("Créez-en un ici");
+        CreerCptBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CreerCptBtnActionPerformed(evt);
+            }
+        });
 
         jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("E-mail");
@@ -198,12 +207,15 @@ public class VueConnexion extends javax.swing.JFrame {
             
         }catch(SQLException ex){
             System.out.println("Erreur de connexion à la base de données : " + ex.getMessage());
-        }
-
-        
-        
-        
+        } 
     }//GEN-LAST:event_ConnecterBtnActionPerformed
+
+    private void CreerCptBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreerCptBtnActionPerformed
+        resetAll();
+        this.setVisible(false);
+        VueCreationDeCompte vue = new VueCreationDeCompte();
+        vue.setVisible(true);
+    }//GEN-LAST:event_CreerCptBtnActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -218,4 +230,5 @@ public class VueConnexion extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     // End of variables declaration//GEN-END:variables
+
 }

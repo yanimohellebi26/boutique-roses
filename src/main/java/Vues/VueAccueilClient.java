@@ -1,9 +1,12 @@
 package Vues;
 
+import java.util.ArrayList;
 import javax.swing.*;
+import model.Fleur;
 
 public class VueAccueilClient extends JFrame {
 
+     private ArrayList<Fleur> fleurs; // Pour les ajouter à l'accueil
     /**
      * Creates new form VueAccueilClient
      */
@@ -39,18 +42,18 @@ public class VueAccueilClient extends JFrame {
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         Personnaliserbtn = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        PanierBtn = new javax.swing.JButton();
+        DeconnexionBtn = new javax.swing.JButton();
+        AvisBtn = new javax.swing.JButton();
         LabelPanier = new javax.swing.JLabel();
         LabelDeconnexion = new javax.swing.JLabel();
         LabelAvis = new javax.swing.JLabel();
-        LabelBqt1 = new javax.swing.JLabel();
-        LabelBqt2 = new javax.swing.JLabel();
-        LabelBqt3 = new javax.swing.JLabel();
         Bqt1Desc = new javax.swing.JLabel();
         Bqt2Desc = new javax.swing.JLabel();
         Bqt3Desc = new javax.swing.JLabel();
+        BtnBqt1 = new javax.swing.JButton();
+        BtnBqt2 = new javax.swing.JButton();
+        BtnBqt3 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -69,26 +72,41 @@ public class VueAccueilClient extends JFrame {
         Personnaliserbtn.setBackground(new java.awt.Color(255, 227, 227));
         Personnaliserbtn.setForeground(new java.awt.Color(0, 0, 0));
         Personnaliserbtn.setText("Personnalisez votre bouquet");
-
-        jButton1.setBackground(new java.awt.Color(226, 240, 203));
-        jButton1.setForeground(new java.awt.Color(0, 0, 0));
-        jButton1.setText("Votre panier");
-        jButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-
-        jButton2.setBackground(new java.awt.Color(226, 240, 203));
-        jButton2.setForeground(new java.awt.Color(0, 0, 0));
-        jButton2.setText("Déconnexion");
-        jButton2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        Personnaliserbtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                PersonnaliserbtnActionPerformed(evt);
             }
         });
 
-        jButton3.setBackground(new java.awt.Color(226, 240, 203));
-        jButton3.setForeground(new java.awt.Color(0, 0, 0));
-        jButton3.setText("Donner un avis");
-        jButton3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        PanierBtn.setBackground(new java.awt.Color(226, 240, 203));
+        PanierBtn.setForeground(new java.awt.Color(0, 0, 0));
+        PanierBtn.setText("Votre panier");
+        PanierBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        PanierBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                PanierBtnActionPerformed(evt);
+            }
+        });
+
+        DeconnexionBtn.setBackground(new java.awt.Color(226, 240, 203));
+        DeconnexionBtn.setForeground(new java.awt.Color(0, 0, 0));
+        DeconnexionBtn.setText("Déconnexion");
+        DeconnexionBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        DeconnexionBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                DeconnexionBtnActionPerformed(evt);
+            }
+        });
+
+        AvisBtn.setBackground(new java.awt.Color(226, 240, 203));
+        AvisBtn.setForeground(new java.awt.Color(0, 0, 0));
+        AvisBtn.setText("Donner un avis");
+        AvisBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        AvisBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AvisBtnActionPerformed(evt);
+            }
+        });
 
         LabelPanier.setPreferredSize(new java.awt.Dimension(24, 24));
 
@@ -96,17 +114,35 @@ public class VueAccueilClient extends JFrame {
 
         LabelAvis.setPreferredSize(new java.awt.Dimension(24, 24));
 
-        LabelBqt1.setPreferredSize(new java.awt.Dimension(150, 150));
-
-        LabelBqt2.setPreferredSize(new java.awt.Dimension(150, 150));
-
-        LabelBqt3.setPreferredSize(new java.awt.Dimension(150, 150));
-
         Bqt1Desc.setPreferredSize(new java.awt.Dimension(150, 50));
 
         Bqt2Desc.setPreferredSize(new java.awt.Dimension(150, 50));
 
         Bqt3Desc.setPreferredSize(new java.awt.Dimension(150, 50));
+
+        BtnBqt1.setBackground(new java.awt.Color(226, 240, 203));
+        BtnBqt1.setPreferredSize(new java.awt.Dimension(150, 150));
+        BtnBqt1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBqt1ActionPerformed(evt);
+            }
+        });
+
+        BtnBqt2.setBackground(new java.awt.Color(226, 240, 203));
+        BtnBqt2.setPreferredSize(new java.awt.Dimension(150, 150));
+        BtnBqt2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBqt2ActionPerformed(evt);
+            }
+        });
+
+        BtnBqt3.setBackground(new java.awt.Color(226, 240, 203));
+        BtnBqt3.setPreferredSize(new java.awt.Dimension(150, 150));
+        BtnBqt3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBqt3ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout PanelAccueilClientLayout = new javax.swing.GroupLayout(PanelAccueilClient);
         PanelAccueilClient.setLayout(PanelAccueilClientLayout);
@@ -125,28 +161,28 @@ public class VueAccueilClient extends JFrame {
                         .addComponent(LabelDeconnexion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2))
+                    .addComponent(PanierBtn)
+                    .addComponent(DeconnexionBtn))
                 .addGap(19, 19, 19))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelAccueilClientLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(LabelAvis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton3)
+                .addComponent(AvisBtn)
                 .addContainerGap())
             .addGroup(PanelAccueilClientLayout.createSequentialGroup()
                 .addGap(74, 74, 74)
                 .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(LabelBqt1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Bqt1Desc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Bqt1Desc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnBqt1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(53, 53, 53)
                 .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(LabelBqt2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Bqt2Desc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Bqt2Desc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnBqt2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(57, 57, 57)
                 .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Bqt3Desc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(LabelBqt3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(BtnBqt3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 66, Short.MAX_VALUE))
             .addGroup(PanelAccueilClientLayout.createSequentialGroup()
                 .addGap(156, 156, 156)
@@ -160,32 +196,28 @@ public class VueAccueilClient extends JFrame {
                 .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(jLabel4)
-                        .addComponent(jButton1))
+                        .addComponent(PanierBtn))
                     .addComponent(LabelPanier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PanelAccueilClientLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton2)
+                            .addComponent(DeconnexionBtn)
                             .addComponent(LabelDeconnexion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton3)
+                            .addComponent(AvisBtn)
                             .addComponent(LabelAvis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(PanelAccueilClientLayout.createSequentialGroup()
                         .addGap(23, 23, 23)
                         .addComponent(Personnaliserbtn)))
                 .addGap(28, 28, 28)
                 .addComponent(jLabel5)
-                .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PanelAccueilClientLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(LabelBqt3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(PanelAccueilClientLayout.createSequentialGroup()
-                        .addGap(46, 46, 46)
-                        .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(LabelBqt2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(LabelBqt1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(46, 46, 46)
+                .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(BtnBqt1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnBqt2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnBqt3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PanelAccueilClientLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -213,26 +245,64 @@ public class VueAccueilClient extends JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void DeconnexionBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeconnexionBtnActionPerformed
+       this.setVisible(false);
+       VueConnexion vue = new VueConnexion();
+       vue.setVisible(true);
+    }//GEN-LAST:event_DeconnexionBtnActionPerformed
+
+    private void PersonnaliserbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PersonnaliserbtnActionPerformed
+        this.setVisible(false);
+        VuePersonnalisationBouquetClient vue = new VuePersonnalisationBouquetClient();
+        vue.setVisible(true);
+    }//GEN-LAST:event_PersonnaliserbtnActionPerformed
+
+    private void PanierBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PanierBtnActionPerformed
+        this.setVisible(false);
+        VuePanierClient vue = new VuePanierClient();
+        vue.setVisible(true);
+    }//GEN-LAST:event_PanierBtnActionPerformed
+
+    private void AvisBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AvisBtnActionPerformed
+        this.setVisible(false);
+        VueAvisClient vue = new VueAvisClient();
+        vue.setVisible(true);
+    }//GEN-LAST:event_AvisBtnActionPerformed
+
+    private void BtnBqt1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBqt1ActionPerformed
+        this.setVisible(false);
+        VueDetailsBouquet vue = new VueDetailsBouquet();
+        vue.setVisible(true);
+    }//GEN-LAST:event_BtnBqt1ActionPerformed
+
+    private void BtnBqt2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBqt2ActionPerformed
+        this.setVisible(false);
+        VueDetailsBouquet vue = new VueDetailsBouquet();
+        vue.setVisible(true);
+    }//GEN-LAST:event_BtnBqt2ActionPerformed
+
+    private void BtnBqt3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBqt3ActionPerformed
+        this.setVisible(false);
+        VueDetailsBouquet vue = new VueDetailsBouquet();
+        vue.setVisible(true);
+    }//GEN-LAST:event_BtnBqt3ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AvisBtn;
     private javax.swing.JLabel Bqt1Desc;
     private javax.swing.JLabel Bqt2Desc;
     private javax.swing.JLabel Bqt3Desc;
+    private javax.swing.JButton BtnBqt1;
+    private javax.swing.JButton BtnBqt2;
+    private javax.swing.JButton BtnBqt3;
+    private javax.swing.JButton DeconnexionBtn;
     private javax.swing.JLabel LabelAvis;
-    private javax.swing.JLabel LabelBqt1;
-    private javax.swing.JLabel LabelBqt2;
-    private javax.swing.JLabel LabelBqt3;
     private javax.swing.JLabel LabelDeconnexion;
     private javax.swing.JLabel LabelPanier;
     private javax.swing.JPanel PanelAccueilClient;
+    private javax.swing.JButton PanierBtn;
     private javax.swing.JButton Personnaliserbtn;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     // End of variables declaration//GEN-END:variables
