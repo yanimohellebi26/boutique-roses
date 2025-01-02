@@ -15,6 +15,8 @@ public class VueAccueilClient extends JFrame {
         initImages();
     }
     
+
+    
     void initImages(){
         ImageIcon originalImage1 = new javax.swing.ImageIcon(getClass().getResource("/images/shopping-cart.png"));
         ImageIcon resizedImage1 = new javax.swing.ImageIcon(originalImage1.getImage().getScaledInstance(24, 24, java.awt.Image.SCALE_SMOOTH));

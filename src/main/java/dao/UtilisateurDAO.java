@@ -226,6 +226,7 @@ public List<Utilisateur> obtenirUtilisateursParNom(String nom) throws SQLExcepti
     return utilisateurs;
 }
 
+
 // Méthode pour obtenir des clients par préférence
 public List<Client> obtenirClientsParPreference(String preference) throws SQLException {
     List<Client> clients = new ArrayList<>();

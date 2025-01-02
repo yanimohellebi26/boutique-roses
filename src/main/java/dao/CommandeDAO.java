@@ -101,14 +101,14 @@ public class CommandeDAO {
     }
 
     // Méthode pour convertir un panier en JSON (ou autre format approprié)
-    private String convertirPanierEnJson(Panier panier) {
+    public String convertirPanierEnJson(Panier panier) {
         // Implémentez la conversion du panier en JSON
         // Vous pouvez utiliser une bibliothèque comme Gson ou Jackson
         return ""; // Placeholder
     }
 
     // Méthode pour convertir un JSON en panier
-    private Panier convertirJsonEnPanier(String json) {
+    public Panier convertirJsonEnPanier(String json) {
         // Implémentez la conversion du JSON en panier
         // Vous pouvez utiliser une bibliothèque comme Gson ou Jackson
         return new Panier(); // Placeholder

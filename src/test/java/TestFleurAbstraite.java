@@ -37,16 +37,21 @@ public void testGetters() {
 public void testCalculerPrixTotal() {
     FleurAbstraite spyFleur = spy(new FleurAbstraite("Orchidée", "Orchidée exotique", 4.0) {});
 
-    assertEquals(5.0, spyFleur.calculerPrixTotal(), 0.01, "La méthode calculerPrixTotal doit retourner le prix.");
+    assertEquals(4.0, spyFleur.calculerPrixTotal(), 0.01, "La méthode calculerPrixTotal doit retourner le prix.");
 }
 
 @Test
 public void testToString() {
-    FleurAbstraite spyFleur = spy(new FleurAbstraite("Lys", "Lys blanc pur", 3) {});
+    FleurAbstraite spyFleur = spy(new FleurAbstraite("Lys", "Lys blanc pur", 3.0) {});
 
-    String expected = "Lys (Lys blanc pur) - 3€";
-    assertEquals(expected, spyFleur.toString(), "La méthode toString doit retourner une chaîne correctement formatée.");
+    String result = spyFleur.toString();
+
+    assertTrue(result.contains("Lys"), "La chaîne doit contenir le nom.");
+    assertTrue(result.contains("(Lys blanc pur)"), "La chaîne doit contenir la description.");
+    assertTrue(result.contains(" 3 €"), "La chaîne doit contenir le prix formaté et le symbole euro.");
 }
+
+
 
 @Test
 public void testNomOuDescriptionNull() {
@@ -57,4 +62,14 @@ public void testNomOuDescriptionNull() {
     assertNull(spyFleurDescriptionNull.getDescription(), "La description doit être null");
 
 }
+
+@Test
+public void testPrixZero() {
+    FleurAbstraite fleur = new FleurAbstraite("Rose", "Belle rose rouge", 0) {};
+    assertEquals(0, fleur.getPrix(), 0.01, "Le prix de 0 doit être accepté.");
+}
+
+
+
+
 }

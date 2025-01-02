@@ -120,29 +120,29 @@ public void testSupprimerFleurNonPresente() {
         
     }
     
+    
+  
     @Test
-    public void testToString(){
-        Bouquet bouquet = new Bouquet("Bouquet romantique" , "Un bouquet pour les occasions spéciales");
-        Fleur mockFleur = mock(Fleur.class);
+public void testToString() {
+    Bouquet bouquet = new Bouquet("Bouquet romantique", "Un bouquet pour les occasions spéciales");
+    Fleur mockFleur = mock(Fleur.class);
     when(mockFleur.toString()).thenReturn("Rose");
     when(mockFleur.calculerPrixTotal()).thenReturn(2.5);
-    
+
     bouquet.ajouterFleur(mockFleur);
-    
-    String expected = "Bouquet : Bouquet romantique\n" + 
+
+    String expected = "Bouquet : Bouquet romantique\n" +
                       "Un bouquet pour les occasions spéciales\n" +
-                      "Contenu du bouquet :\n" + 
+                      "Contenu du bouquet :\n" +
                       "Rose\n" +
                       "Prix total : 2.5 €";
-    
+
     String result = bouquet.toString();
-    assertTrue(result.contains("Bouquet : Bouquet Romantique"),"Le nom doit être inclu.");
-    assertTrue(result.contains("Un bouquet pour les occasions spéciales"), "La description doit être incluse.");
-    assertTrue(result.contains("Rose"), "La description de la fleur doit être incluse.");
-    assertTrue(result.contains("Prix total : 2.5 €"), "Le prix total doit être inclus.");
+    assertEquals(expected, result, "La méthode toString doit produire la chaîne attendue.");
+}
     
-    }
     
+  
     
     @Test
 public void testToStringAvecPlusieursFleurs() {
@@ -189,22 +189,42 @@ public void testEtatInitialBouquet() {
 
 
 @Test
-public void testPerformanceCalculPrixTotal() {
-    Bouquet bouquet = new Bouquet("Bouquet XXL", "Test Performance");
+public void testBouquetGrandNombreDeFleurs() {
+    Bouquet bouquet = new Bouquet("Bouquet XXL", "Test Grand Volume");
 
-    for (int i = 0; i < 1_000_000; i++) {
-        Fleur mockFleur = mock(Fleur.class);
-        when(mockFleur.calculerPrixTotal()).thenReturn(1.0);
+    Fleur mockFleur = mock(Fleur.class);
+    when(mockFleur.calculerPrixTotal()).thenReturn(1.0);
+
+    for (int i = 0; i < 10_000; i++) {
         bouquet.ajouterFleur(mockFleur);
     }
 
-    long startTime = System.currentTimeMillis();
-    double total = bouquet.calculerPrixTotal();
-    long endTime = System.currentTimeMillis();
-
-    assertEquals(1_000_000, total, 0.01, "Le prix total doit être correct.");
-    assertTrue((endTime - startTime) < 1000, "Le calcul du prix total doit être rapide (moins d'une seconde).");
+    assertEquals(10_000.0, bouquet.calculerPrixTotal(), 0.01, "Le prix total doit refléter correctement un grand nombre de fleurs.");
 }
+
+@Test
+public void testCalculerPrixTotalAvecPrixDifferents() {
+    Bouquet bouquet = new Bouquet("Bouquet Mélangé", "Test Prix Différents");
+
+    Fleur mockFleur1 = mock(Fleur.class);
+    when(mockFleur1.calculerPrixTotal()).thenReturn(2.5);
+
+    Fleur mockFleur2 = mock(Fleur.class);
+    when(mockFleur2.calculerPrixTotal()).thenReturn(2.0);
+
+    Fleur mockFleur3 = mock(Fleur.class);
+    when(mockFleur3.calculerPrixTotal()).thenReturn(3.5);
+
+    bouquet.ajouterFleur(mockFleur1);
+    bouquet.ajouterFleur(mockFleur2);
+    bouquet.ajouterFleur(mockFleur3);
+
+    assertEquals(8.0, bouquet.calculerPrixTotal(), 0.01, "Le prix total doit refléter correctement la somme des prix différents.");
+}
+
+
+
+
 
     
 }

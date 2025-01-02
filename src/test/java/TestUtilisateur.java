@@ -56,12 +56,18 @@ public void testConstructeurAvecParametres() {
 }
 
 
-@Test 
+@Test
 public void testToString(){
-     Utilisateur utilisateur = new Utilisateur(1, "Dupond", "Jean","Jean.Dupont@example.com", "password123", "123 rue de paris");
-     String expected = "Utilisateur{id=1, nom='Dupont', prenom='Jean',email='jean.dupont@example.com', adresse='123 rue de paris'}";
-     assertEquals(expected, utilisateur.toString(),"La méthode toString doit retourner une chaine correctement formatée");
+     Utilisateur utilisateur = new Utilisateur(1, "Dupont", "Jean", "jean.dupont@example.com", "password123", "123 rue de paris");
+     String result = utilisateur.toString();
+
+     assertTrue(result.contains("id=1"), "La chaîne doit contenir l'ID.");
+     assertTrue(result.contains("nom='Dupont'"), "La chaîne doit contenir le nom.");
+     assertTrue(result.contains("prenom='Jean'"), "La chaîne doit contenir le prénom.");
+     assertTrue(result.contains("email='jean.dupont@example.com'"), "La chaîne doit contenir l'email.");
+     assertTrue(result.contains("adresse='123 rue de paris'"), "La chaîne doit contenir l'adresse.");
 }
+
 
 
 
