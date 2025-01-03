@@ -8,15 +8,16 @@ import dao.UtilisateurDAO;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.ImageIcon;
+import model.Client;
 import model.Utilisateur;
 import services.GestionUtilisateurs;
 
-public class VueConnexion extends javax.swing.JFrame {
+public class VueConnexion extends javax.swing.JFrame /*implements ObserverConnexion*/{
 
-    String url = "jdbc:sqlite:utilisateurs.db";
+    private String url = "jdbc:sqlite:utilisateurs.db";
+    
+    
     /**
      * Creates new form VueConnexion
      */
@@ -199,8 +200,12 @@ public class VueConnexion extends javax.swing.JFrame {
             Utilisateur utilisateurConnecte = utilisateurDAO.obtenirUtilisateurParEmailEtMotDePasse(email, mdp);
             
             // Tester si l'utilisateur et client ou fleuriste
+            
             if (utilisateurConnecte != null) {
                 System.out.println("Connexion réussie : " + utilisateurConnecte);
+                this.setVisible(false);
+                VueAccueilClient vue = new VueAccueilClient();
+                vue.setVisible(true);
             } else {
                 System.out.println("Email ou mot de passe incorrect");
             }

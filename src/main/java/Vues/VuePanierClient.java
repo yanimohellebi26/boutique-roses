@@ -6,11 +6,14 @@ package Vues;
 
 public class VuePanierClient extends javax.swing.JFrame {
 
+    private VueAccueilClient vue;
+    
     /**
      * Creates new form VuePanierClient
      */
-    public VuePanierClient() {
+    public VuePanierClient(VueAccueilClient v) {
         initComponents();
+        this.vue = v;
     }
 
     /**
@@ -24,11 +27,11 @@ public class VuePanierClient extends javax.swing.JFrame {
 
         PanelPanier = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        DescPanier = new javax.swing.JTextArea();
+        AcceuilBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -39,9 +42,6 @@ public class VuePanierClient extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Votre Panier");
 
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel2.setText("Accueil");
-
         jButton1.setBackground(new java.awt.Color(255, 227, 227));
         jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("Valider");
@@ -49,14 +49,28 @@ public class VuePanierClient extends javax.swing.JFrame {
         jButton2.setBackground(new java.awt.Color(245, 245, 245));
         jButton2.setForeground(new java.awt.Color(0, 0, 0));
         jButton2.setText("Annuler");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
 
         jScrollPane1.setBackground(new java.awt.Color(255, 255, 255));
 
-        jTextArea1.setBackground(new java.awt.Color(255, 255, 255));
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jTextArea1.setText("Desriptions des commandes");
-        jScrollPane1.setViewportView(jTextArea1);
+        DescPanier.setBackground(new java.awt.Color(255, 255, 255));
+        DescPanier.setColumns(20);
+        DescPanier.setRows(5);
+        DescPanier.setText("Votre panier est vide");
+        jScrollPane1.setViewportView(DescPanier);
+
+        AcceuilBtn.setBackground(new java.awt.Color(255, 245, 215));
+        AcceuilBtn.setForeground(new java.awt.Color(0, 0, 0));
+        AcceuilBtn.setText("Accueil");
+        AcceuilBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AcceuilBtnActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout PanelPanierLayout = new javax.swing.GroupLayout(PanelPanier);
         PanelPanier.setLayout(PanelPanierLayout);
@@ -64,40 +78,37 @@ public class VuePanierClient extends javax.swing.JFrame {
             PanelPanierLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelPanierLayout.createSequentialGroup()
                 .addGroup(PanelPanierLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelPanierLayout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(jLabel2))
                     .addGroup(PanelPanierLayout.createSequentialGroup()
-                        .addGroup(PanelPanierLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(PanelPanierLayout.createSequentialGroup()
-                                .addGap(102, 102, 102)
-                                .addComponent(jLabel1))
-                            .addGroup(PanelPanierLayout.createSequentialGroup()
-                                .addGap(86, 86, 86)
-                                .addComponent(jButton1)
-                                .addGap(18, 18, 18)
-                                .addComponent(jButton2)))
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
-            .addGroup(PanelPanierLayout.createSequentialGroup()
-                .addGap(17, 17, 17)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(18, Short.MAX_VALUE))
+                        .addGap(17, 17, 17)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(PanelPanierLayout.createSequentialGroup()
+                        .addGap(102, 102, 102)
+                        .addComponent(jLabel1)
+                        .addGap(18, 18, 18)
+                        .addComponent(AcceuilBtn))
+                    .addGroup(PanelPanierLayout.createSequentialGroup()
+                        .addGap(86, 86, 86)
+                        .addComponent(jButton1)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButton2)))
+                .addContainerGap(13, Short.MAX_VALUE))
         );
         PanelPanierLayout.setVerticalGroup(
             PanelPanierLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelPanierLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel2)
-                .addGap(1, 1, 1)
-                .addComponent(jLabel1)
+                .addGroup(PanelPanierLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PanelPanierLayout.createSequentialGroup()
+                        .addGap(25, 25, 25)
+                        .addComponent(jLabel1))
+                    .addGroup(PanelPanierLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(AcceuilBtn)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(28, 28, 28)
                 .addGroup(PanelPanierLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jButton2)
-                    .addGroup(PanelPanierLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jButton1)))
+                    .addComponent(jButton1))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
@@ -115,14 +126,24 @@ public class VuePanierClient extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        DescPanier.setText("Votre panier est vide");
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void AcceuilBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AcceuilBtnActionPerformed
+        this.setVisible(false);
+        vue.setVisible(true);
+        
+    }//GEN-LAST:event_AcceuilBtnActionPerformed
+
  
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AcceuilBtn;
+    private javax.swing.JTextArea DescPanier;
     private javax.swing.JPanel PanelPanier;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
     // End of variables declaration//GEN-END:variables
 }

@@ -16,14 +16,14 @@ import services.GestionUtilisateurs;
 
 public class VueCreationDeCompte extends javax.swing.JFrame {
     
-    private  String url = "jdbc:sqlite:utilisateurs.db";
+    private String url = "jdbc:sqlite:utilisateurs.db";
 
     /**
      * Creates new form VueCreationDeCompte
      */
     public VueCreationDeCompte() {
         initComponents();
-        
+        // Ajouter controller 
         initImages();
     }
     

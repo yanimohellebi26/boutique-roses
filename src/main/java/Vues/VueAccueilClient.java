@@ -2,17 +2,21 @@ package Vues;
 
 import java.util.ArrayList;
 import javax.swing.*;
+import model.Client;
 import model.Fleur;
 
 public class VueAccueilClient extends JFrame {
 
      private ArrayList<Fleur> fleurs; // Pour les ajouter à l'accueil
+     
     /**
      * Creates new form VueAccueilClient
      */
     public VueAccueilClient() {
         initComponents();
         initImages();
+        
+
     }
     
 
@@ -65,7 +69,7 @@ public class VueAccueilClient extends JFrame {
 
         jLabel4.setFont(new java.awt.Font("Liberation Sans", 3, 24)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel4.setText("Bienvenue Marie!");
+        jLabel4.setText("Bienvenue !");
 
         jLabel5.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(225, 149, 171));
@@ -194,12 +198,11 @@ public class VueAccueilClient extends JFrame {
         PanelAccueilClientLayout.setVerticalGroup(
             PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelAccueilClientLayout.createSequentialGroup()
-                .addGap(6, 6, 6)
+                .addGap(7, 7, 7)
                 .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel4)
-                        .addComponent(PanierBtn))
-                    .addComponent(LabelPanier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(PanierBtn)
+                    .addComponent(LabelPanier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4))
                 .addGroup(PanelAccueilClientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PanelAccueilClientLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -261,13 +264,13 @@ public class VueAccueilClient extends JFrame {
 
     private void PanierBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PanierBtnActionPerformed
         this.setVisible(false);
-        VuePanierClient vue = new VuePanierClient();
+        VuePanierClient vue = new VuePanierClient(this);
         vue.setVisible(true);
     }//GEN-LAST:event_PanierBtnActionPerformed
 
     private void AvisBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AvisBtnActionPerformed
         this.setVisible(false);
-        VueAvisClient vue = new VueAvisClient();
+        VueAvisClient vue = new VueAvisClient(this);
         vue.setVisible(true);
     }//GEN-LAST:event_AvisBtnActionPerformed
 
