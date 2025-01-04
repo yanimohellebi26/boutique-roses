@@ -69,7 +69,6 @@ public class VuePanierClient extends javax.swing.JFrame implements Observer {
         DescPanier.setBackground(new java.awt.Color(255, 255, 255));
         DescPanier.setColumns(20);
         DescPanier.setRows(5);
-        DescPanier.setText("Votre panier est vide");
         jScrollPane1.setViewportView(DescPanier);
 
         AcceuilBtn.setBackground(new java.awt.Color(255, 245, 215));
@@ -136,7 +135,8 @@ public class VuePanierClient extends javax.swing.JFrame implements Observer {
     }// </editor-fold>//GEN-END:initComponents
 
     private void EnleverBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EnleverBtnActionPerformed
-       m_controller.enlever();
+        DescPanier.setText("");
+        m_controller.enlever();
     }//GEN-LAST:event_EnleverBtnActionPerformed
 
     private void AcceuilBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AcceuilBtnActionPerformed
