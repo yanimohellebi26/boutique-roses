@@ -4,16 +4,25 @@
  */
 package Vues;
 
-public class VuePanierClient extends javax.swing.JFrame {
+
+import Controller.Controller;
+import model.Panier;
+
+public class VuePanierClient extends javax.swing.JFrame implements Observer {
 
     private VueAccueilClient vue;
+    private Panier panier;
+    private Controller m_controller;
     
     /**
      * Creates new form VuePanierClient
      */
-    public VuePanierClient(VueAccueilClient v) {
+    public VuePanierClient(VueAccueilClient v, Panier p, Controller c) {
         initComponents();
         this.vue = v;
+        this.panier = p;
+        this.m_controller = c;
+        this.m_controller.abonne(this);
     }
 
     /**
@@ -28,7 +37,7 @@ public class VuePanierClient extends javax.swing.JFrame {
         PanelPanier = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        EnleverBtn = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         DescPanier = new javax.swing.JTextArea();
         AcceuilBtn = new javax.swing.JButton();
@@ -46,12 +55,12 @@ public class VuePanierClient extends javax.swing.JFrame {
         jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("Valider");
 
-        jButton2.setBackground(new java.awt.Color(245, 245, 245));
-        jButton2.setForeground(new java.awt.Color(0, 0, 0));
-        jButton2.setText("Annuler");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        EnleverBtn.setBackground(new java.awt.Color(245, 245, 245));
+        EnleverBtn.setForeground(new java.awt.Color(0, 0, 0));
+        EnleverBtn.setText("Enlever");
+        EnleverBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                EnleverBtnActionPerformed(evt);
             }
         });
 
@@ -90,7 +99,7 @@ public class VuePanierClient extends javax.swing.JFrame {
                         .addGap(86, 86, 86)
                         .addComponent(jButton1)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton2)))
+                        .addComponent(EnleverBtn)))
                 .addContainerGap(13, Short.MAX_VALUE))
         );
         PanelPanierLayout.setVerticalGroup(
@@ -107,7 +116,7 @@ public class VuePanierClient extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(28, 28, 28)
                 .addGroup(PanelPanierLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton2)
+                    .addComponent(EnleverBtn)
                     .addComponent(jButton1))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
@@ -126,9 +135,9 @@ public class VuePanierClient extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        DescPanier.setText("Votre panier est vide");
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void EnleverBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EnleverBtnActionPerformed
+       m_controller.enlever();
+    }//GEN-LAST:event_EnleverBtnActionPerformed
 
     private void AcceuilBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AcceuilBtnActionPerformed
         this.setVisible(false);
@@ -140,10 +149,16 @@ public class VuePanierClient extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AcceuilBtn;
     private javax.swing.JTextArea DescPanier;
+    private javax.swing.JButton EnleverBtn;
     private javax.swing.JPanel PanelPanier;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void miseAJour(Panier p) {
+        String desc =  this.DescPanier.getText();
+        this.DescPanier.setText(desc + "\n" +p.getDescription() + "\n");
+    }
 }

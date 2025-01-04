@@ -3,38 +3,40 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Panier implements Article {
-    private List<Article> articles;
+public class Panier {
+    private ArrayList<Bouquet> bouquets;
 
     // Constructeur
     public Panier() {
-        this.articles = new ArrayList<>();
+        this.bouquets = new ArrayList<>();
     }
 
     // Ajouter un article au panier
-    public void ajouterArticle(Article article) {
-        if (article == null) {
+    public void ajouterBouquet(Bouquet b) {
+        if (b == null) {
             throw new IllegalArgumentException("L'article ne peut pas être null.");
         }
-        articles.add(article);
+        bouquets.add(b);
     }
 
     // Supprimer un article du panier
-    public void supprimerArticle(Article article) {
-        articles.remove(article);
+    public void supprimerBouquet() throws PanierVideException {
+        if(this.bouquets.isEmpty()){
+            throw new PanierVideException();
+        }
+        this.bouquets.remove(this.bouquets.size() - 1);
     }
 
     // Obtenir la liste des articles
-    public List<Article> getArticles() {
-        return new ArrayList<>(articles);
+    public List<Bouquet> getArticles() {
+        return new ArrayList<>(bouquets);
     }
 
     // Calculer le prix total du panier
-    @Override
     public double calculerPrixTotal() {
         double total = 0;
-        for (Article article : articles) {
-            total += article.calculerPrixTotal();
+        for (Bouquet b : bouquets) {
+            total += b.calculerPrixTotal();
         }
         return total;
     }
@@ -43,24 +45,25 @@ public class Panier implements Article {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder("Contenu du panier :\n");
-        for (Article article : articles) {
-            sb.append(article.toString()).append("\n");
+        for (Bouquet b : bouquets) {
+            sb.append(b.toString()).append("\n");
         }
         sb.append("Prix total : ").append(calculerPrixTotal()).append(" €");
         return sb.toString();
     }
 
-    @Override
     public String getNom() {
         return "Panier";
     }
 
-    @Override
     public String getDescription() {
-        return "Panier contenant des articles divers";
+        String desc = "";
+        for(Bouquet b : bouquets){
+            desc += b.toString();
+        }
+        return desc;
     }
 
-    @Override
     public double getPrix() {
         return calculerPrixTotal();
     }

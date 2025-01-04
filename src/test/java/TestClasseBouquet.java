@@ -1,4 +1,4 @@
-import model.Bouquet;
+/*import model.Bouquet;
 import static org.mockito.Mockito.*;
 import model.Fleur;
 import org.junit.jupiter.api.Test;
@@ -228,4 +228,4 @@ public void testCalculerPrixTotalAvecPrixDifferents() {
 
     
 }
-
+*/

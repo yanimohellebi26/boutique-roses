@@ -1,31 +1,69 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package Vues;
 
+import Controller.Controller;
+import java.awt.Component;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.ImageIcon;
+import javax.swing.JList;
+import model.Bouquet;
+import model.FleurAbstraite;
+import model.Gerbera;
+import model.Jasmin;
+import model.Orchidee;
+import model.Panier;
+import model.Tulipe;
 
-public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
+public class VuePersonnalisationBouquetClient extends javax.swing.JFrame implements Observer{
 
+    private Bouquet bouquet;
+    private Controller m_controller;
+    private VueAccueilClient vue;
     /**
      * Creates new form VuePersonnalisationBouquetClient
      */
-    public VuePersonnalisationBouquetClient() {
+    public VuePersonnalisationBouquetClient(VueAccueilClient v,Controller c) {
         initComponents();
-        
+        this.bouquet = new Bouquet();
+        this.vue = v;
+        this.m_controller = c;
+        this.m_controller.abonne(this);
         initImages();
+        initFleurs();
+        initPapiers();
+        initVases();
     }
 
+    private void initFleurs(){
+        // Pouar afficher que les noms des fleurs
+        FleursComboBox.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(final JList list, Object value, final int index, final boolean isSelected, final boolean cellHasFocus) {
+                FleurAbstraite f = (FleurAbstraite) value;
+                return super.getListCellRendererComponent(list, f.getNom(), index, isSelected, cellHasFocus);
+            }
+        });
+        
+        FleursComboBox.addItem(new Gerbera());
+        FleursComboBox.addItem(new Jasmin());
+        FleursComboBox.addItem(new Orchidee());
+        FleursComboBox.addItem(new Tulipe());
+    } 
     
-    void initImages(){
+    private void initPapiers(){
+        PapierComboBox.addItem("Papier kraft");
+        PapierComboBox.addItem("Papier rose");
+        PapierComboBox.addItem("Papier A4"); 
+    }
+    
+    private void initVases(){
+        VaseComboBox.addItem("Vase en verre");
+        VaseComboBox.addItem("Vase jettable");
+    }
+    
+    private void initImages(){
         ImageIcon originalImage1 = new javax.swing.ImageIcon(getClass().getResource("/images/home.png"));
         ImageIcon resizedImage1 = new javax.swing.ImageIcon(originalImage1.getImage().getScaledInstance(24, 24, java.awt.Image.SCALE_SMOOTH));
         LabelAccueil.setIcon(resizedImage1);
-        
-        ImageIcon originalImage2 = new javax.swing.ImageIcon(getClass().getResource("/images/shopping-cart.png"));
-        ImageIcon resizedImage2 = new javax.swing.ImageIcon(originalImage2.getImage().getScaledInstance(24, 24, java.awt.Image.SCALE_SMOOTH));
-        LabelPanier.setIcon(resizedImage2);
         
         ImageIcon originalImage3 = new javax.swing.ImageIcon(getClass().getResource("/images/flower-pot.png"));
         ImageIcon resizedImage3 = new javax.swing.ImageIcon(originalImage3.getImage().getScaledInstance(80, 80, java.awt.Image.SCALE_SMOOTH));
@@ -53,9 +91,7 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
         DescriptionTextArea = new javax.swing.JTextArea();
         ValiderBtn = new javax.swing.JButton();
         BtnAccueil = new javax.swing.JButton();
-        BtnPanier = new javax.swing.JButton();
         LabelAccueil = new javax.swing.JLabel();
-        LabelPanier = new javax.swing.JLabel();
         Pot1 = new javax.swing.JLabel();
         Pot2 = new javax.swing.JLabel();
 
@@ -70,18 +106,30 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
 
         FleursComboBox.setBackground(new java.awt.Color(255, 245, 215));
         FleursComboBox.setForeground(new java.awt.Color(0, 0, 0));
-        FleursComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Choisir les fleurs" }));
         FleursComboBox.setPreferredSize(new java.awt.Dimension(165, 35));
+        FleursComboBox.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                FleursComboBoxActionPerformed(evt);
+            }
+        });
 
         PapierComboBox.setBackground(new java.awt.Color(255, 245, 215));
         PapierComboBox.setForeground(new java.awt.Color(0, 0, 0));
-        PapierComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Choisir le papier" }));
         PapierComboBox.setPreferredSize(new java.awt.Dimension(165, 35));
+        PapierComboBox.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                PapierComboBoxActionPerformed(evt);
+            }
+        });
 
         VaseComboBox.setBackground(new java.awt.Color(255, 245, 215));
         VaseComboBox.setForeground(new java.awt.Color(0, 0, 0));
-        VaseComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Choisir le vase" }));
         VaseComboBox.setPreferredSize(new java.awt.Dimension(165, 35));
+        VaseComboBox.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                VaseComboBoxActionPerformed(evt);
+            }
+        });
 
         DescriptionTextArea.setBackground(new java.awt.Color(255, 255, 255));
         DescriptionTextArea.setColumns(20);
@@ -92,18 +140,22 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
         ValiderBtn.setFont(new java.awt.Font("Liberation Sans", 1, 15)); // NOI18N
         ValiderBtn.setForeground(new java.awt.Color(0, 0, 0));
         ValiderBtn.setText("Validez et ajouter au panier");
+        ValiderBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ValiderBtnActionPerformed(evt);
+            }
+        });
 
         BtnAccueil.setBackground(new java.awt.Color(226, 240, 203));
         BtnAccueil.setForeground(new java.awt.Color(0, 0, 0));
         BtnAccueil.setText("Accueil");
-
-        BtnPanier.setBackground(new java.awt.Color(226, 240, 203));
-        BtnPanier.setForeground(new java.awt.Color(0, 0, 0));
-        BtnPanier.setText("Votre panier");
+        BtnAccueil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnAccueilActionPerformed(evt);
+            }
+        });
 
         LabelAccueil.setPreferredSize(new java.awt.Dimension(24, 24));
-
-        LabelPanier.setPreferredSize(new java.awt.Dimension(24, 24));
 
         Pot1.setPreferredSize(new java.awt.Dimension(80, 80));
 
@@ -120,14 +172,11 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
                         .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(PanelPersonnalisationLayout.createSequentialGroup()
                                 .addComponent(jLabel1)
-                                .addGap(46, 46, 46)
-                                .addComponent(LabelPanier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(70, 70, 70))
                             .addComponent(LabelAccueil, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(BtnAccueil)
-                            .addComponent(BtnPanier))
-                        .addContainerGap())
+                        .addComponent(BtnAccueil)
+                        .addGap(37, 37, 37))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelPersonnalisationLayout.createSequentialGroup()
                         .addComponent(FleursComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(36, 36, 36)
@@ -156,10 +205,7 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
                     .addComponent(BtnAccueil)
                     .addComponent(LabelAccueil, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(BtnPanier)
-                    .addComponent(LabelPanier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jLabel1)
                 .addGap(18, 18, 18)
                 .addGroup(PanelPersonnalisationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(PapierComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -193,13 +239,49 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void FleursComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FleursComboBoxActionPerformed
+        if(FleursComboBox.getSelectedIndex() != -1){
+            FleurAbstraite fleur = (FleurAbstraite) FleursComboBox.getSelectedItem();
+            this.bouquet.ajouterFleur(fleur);
+            String desc = DescriptionTextArea.getText();
+            DescriptionTextArea.setText( desc+ "\n" + fleur.getDescription() );
+        }  
+    }//GEN-LAST:event_FleursComboBoxActionPerformed
+
+    private void PapierComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PapierComboBoxActionPerformed
+        if(PapierComboBox.getSelectedIndex() != -1){
+            String papier = (String)PapierComboBox.getSelectedItem();
+            this.bouquet.setPapier(papier);
+            String desc = DescriptionTextArea.getText();
+            DescriptionTextArea.setText(desc +"\n"+papier);
+        }    
+    }//GEN-LAST:event_PapierComboBoxActionPerformed
+
+    private void VaseComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VaseComboBoxActionPerformed
+        if(VaseComboBox.getSelectedIndex() != -1){
+            String vase = (String)VaseComboBox.getSelectedItem();
+            this.bouquet.setVase(vase);
+            String desc = DescriptionTextArea.getText();
+            DescriptionTextArea.setText(desc +"\n"+vase);
+        }  
+    }//GEN-LAST:event_VaseComboBoxActionPerformed
+
+    private void ValiderBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ValiderBtnActionPerformed
+        m_controller.ajouter(bouquet);
+        // mettre à jour le bouquet
+        this.bouquet = new Bouquet();
+    }//GEN-LAST:event_ValiderBtnActionPerformed
+
+    private void BtnAccueilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAccueilActionPerformed
+        this.setVisible(false);
+        this.vue.setVisible(true);
+    }//GEN-LAST:event_BtnAccueilActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BtnAccueil;
-    private javax.swing.JButton BtnPanier;
     private javax.swing.JTextArea DescriptionTextArea;
-    private javax.swing.JComboBox<String> FleursComboBox;
+    private javax.swing.JComboBox<FleurAbstraite> FleursComboBox;
     private javax.swing.JLabel LabelAccueil;
-    private javax.swing.JLabel LabelPanier;
     private javax.swing.JPanel PanelPersonnalisation;
     private javax.swing.JComboBox<String> PapierComboBox;
     private javax.swing.JLabel Pot1;
@@ -209,4 +291,11 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> VaseComboBox;
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void miseAJour(Panier p) {
+        String separateur = "\n-----------------------------------------\n";
+        DescriptionTextArea.setText(p.getDescription() + separateur);
+        
+    }
 }

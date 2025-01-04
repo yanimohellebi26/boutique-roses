@@ -4,8 +4,9 @@
  */
 package Controller;
 
+import Vues.Observer;
 import java.util.ArrayList;
-import java.util.Observer;
+import model.Panier;
 
 
 // À completer une fois on a commencer les vues
@@ -32,6 +33,11 @@ public abstract class Observable {
     Notifie les observateurs que le panier a changé
     @param p le panier qui vient d'ê
     */
+    protected final void notifie(Panier p){
+        for(Observer o : m_observers){
+            o.miseAJour(p);
+        }
+    }
     
     
 }

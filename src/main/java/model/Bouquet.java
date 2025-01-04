@@ -3,14 +3,14 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Bouquet implements Article {
-    private String nom;
+public class Bouquet implements Fleur {
     private String description;
-    private List<Fleur> fleurs;
+    private ArrayList<Fleur> fleurs;
+    private String papier;
+    private String vase;
 
-    public Bouquet(String nom, String description) {
-        this.nom = nom;
-        this.description = description;
+    public Bouquet() {
+        this.description = "";
         this.fleurs = new ArrayList<>();
     }
 
@@ -26,39 +26,62 @@ public class Bouquet implements Article {
         fleurs.remove(fleur);
     }
 
-    @Override
-    public String getNom() {
-        return nom;
-    }
 
     @Override
     public String getDescription() {
         return description;
     }
 
+  
     @Override
     public double getPrix() {
         return calculerPrixTotal();
     }
+    
+    public String getPapier(){
+        return this.papier;
+    }
+    
+    public String getVase(){
+        return this.vase;
+    }
+    
+    public void setPapier(String p){
+        this.papier = p;
+    }
+    
+    public void setVase(String v){
+        this.vase = v;
+    }
 
-    @Override
+    public void setDescription(String desc){
+        this.description += desc;
+    }
+    
+    
     public double calculerPrixTotal() {
         double total = 0;
         for (Fleur fleur : fleurs) {
-            total += fleur.calculerPrixTotal();
+            total += fleur.getPrix();
         }
         return total;
     }
 
+    
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder("Bouquet : " + nom + "\n");
-        sb.append(description).append("\n");
-        sb.append("Contenu du bouquet :\n");
+        StringBuilder sb = new StringBuilder("\nBouquet : \n");
         for (Fleur fleur : fleurs) {
             sb.append(fleur.toString()).append("\n");
         }
+        sb.append("Papier :").append(this.getPapier()).append("\n");
+        sb.append("Vase :").append(this.getVase()).append("\n");
         sb.append("Prix total : ").append(calculerPrixTotal()).append(" €");
         return sb.toString();
+    }
+
+    @Override
+    public String getNom() {
+        return "Bouquet";
     }
 }

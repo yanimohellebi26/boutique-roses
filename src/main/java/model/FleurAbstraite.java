@@ -26,7 +26,6 @@ public abstract class FleurAbstraite implements Fleur {
         return prix;
     }
 
-    @Override
     public double calculerPrixTotal() {
         return prix;
     }

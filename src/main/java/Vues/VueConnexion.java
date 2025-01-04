@@ -9,7 +9,6 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import javax.swing.ImageIcon;
-import model.Client;
 import model.Utilisateur;
 import services.GestionUtilisateurs;
 
