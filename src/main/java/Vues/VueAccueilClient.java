@@ -1,5 +1,5 @@
 package Vues;
-
+import Controller.Controller;
 import java.util.ArrayList;
 import javax.swing.*;
 import model.Client;
@@ -8,11 +8,12 @@ import model.Fleur;
 public class VueAccueilClient extends JFrame {
 
      private ArrayList<Fleur> fleurs; // Pour les ajouter à l'accueil
-     
+     private Controller controller; // Référence au contrôleur
     /**
      * Creates new form VueAccueilClient
      */
-    public VueAccueilClient() {
+    public VueAccueilClient(Controller controller) {
+     this.controller= controller;
         initComponents();
         initImages();
         
@@ -274,11 +275,15 @@ public class VueAccueilClient extends JFrame {
         vue.setVisible(true);
     }//GEN-LAST:event_AvisBtnActionPerformed
 
-    private void BtnBqt1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBqt1ActionPerformed
-        this.setVisible(false);
-        VueDetailsBouquet vue = new VueDetailsBouquet();
-        vue.setVisible(true);
-    }//GEN-LAST:event_BtnBqt1ActionPerformed
+   private void BtnBqt1ActionPerformed(java.awt.event.ActionEvent evt) {
+    try {
+        controller.ajouter(new Fleur("Bouquet 1")); // Ajoute un fruit (ou une fleur) au panier
+        JOptionPane.showMessageDialog(this, "Bouquet 1 ajouté au panier !");
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this, "Erreur : " + ex.getMessage());
+    }
+}
+
 
     private void BtnBqt2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBqt2ActionPerformed
         this.setVisible(false);
