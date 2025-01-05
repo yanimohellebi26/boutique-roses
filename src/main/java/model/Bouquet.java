@@ -21,7 +21,9 @@ public class Bouquet implements Fleur {
         fleurs.add(fleur);
     }
     
-
+    public ArrayList<Fleur> getFleurs(){
+        return this.fleurs;
+    }
     public void supprimerFleur(Fleur fleur) {
         fleurs.remove(fleur);
     }
@@ -70,7 +72,7 @@ public class Bouquet implements Fleur {
     
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder("\nBouquet : \n");
+        StringBuilder sb = new StringBuilder("Bouquet :\n");
         for (Fleur fleur : fleurs) {
             sb.append(fleur.toString()).append("\n");
         }
