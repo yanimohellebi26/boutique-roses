@@ -1,10 +1,53 @@
-# GenieLogiciel
+# Boutique de Fleurs — Génie Logiciel
 
+Application de gestion d'une **boutique de fleurs en ligne** développée en Java dans le cadre du cours de Génie Logiciel. Implémente les patterns MVC, DAO et Observer.
 
+## Fonctionnalités
 
-## Getting started
+- Gestion des produits (fleurs, bouquets, articles)
+- Gestion des utilisateurs (clients, fleuristes)
+- Système de commandes et panier
+- Personnalisation de bouquets
+- Interface graphique Swing (`.form`)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Architecture
+
+| Couche | Classes |
+|--------|---------|
+| **Modèle** | `Fleur`, `Bouquet`, `Commande`, `Panier`, `Utilisateur` |
+| **DAO** | `ProduitDAO`, `CommandeDAO`, `UtilisateurDAO` |
+| **Vue** | `VueAccueilClient`, `VuePanierClient`, `VueConnexion`… |
+| **Contrôleur** | `GestionProduits`, `GestionCommandes`, `GestionUtilisateurs` |
+| **Pattern Observer** | `Observable`, `Observer` |
+
+## Structure
+
+```
+├── *.java / *.class          # Sources Java
+├── vues/                     # Interfaces Swing (.form)
+├── pom.xml                   # Maven
+├── utilisateurs.db           # Base de données SQLite
+└── tests/                    # TestFleurAbstraite, TestProduitDao…
+```
+
+## Compilation & Exécution
+
+```bash
+mvn compile
+mvn exec:java -Dexec.mainClass="EBoutiqueDeFleurs"
+```
+
+Ou ouvrir le projet dans **NetBeans** / **IntelliJ IDEA**.
+
+## Tests
+
+```bash
+mvn test
+```
+
+## Technologies
+
+`Java` · `Swing` · `Maven` · `SQLite` · `DAO` · `MVC` · `Observer Pattern`
 
 Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
 
