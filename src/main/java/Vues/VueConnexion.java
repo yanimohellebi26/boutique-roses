@@ -195,7 +195,9 @@ public class VueConnexion extends javax.swing.JFrame /*implements ObserverConnex
         try (Connection connection = DriverManager.getConnection(url)) {
             UtilisateurDAO utilisateurDAO = new UtilisateurDAO(connection);
             GestionUtilisateurs gestionUtilisateurs = new GestionUtilisateurs(utilisateurDAO);
-            
+            // La base n'est pas versionnée : créer la table au premier lancement
+            utilisateurDAO.creerTableUtilisateurs();
+
             Utilisateur utilisateurConnecte = utilisateurDAO.obtenirUtilisateurParEmailEtMotDePasse(email, mdp);
             
             // Tester si l'utilisateur et client ou fleuriste

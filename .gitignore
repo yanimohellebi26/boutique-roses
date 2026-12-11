@@ -1,2 +1,5 @@
 /target/
 /nbproject/
+
+# Base SQLite locale, créée au premier lancement
+*.db
