@@ -2,44 +2,115 @@
 
 [![CI](https://github.com/yanimohellebi26/boutique-roses/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/boutique-roses/actions/workflows/ci.yml)
 
-Application de gestion d'une **boutique de fleurs en ligne** développée en Java dans le cadre du cours de Génie Logiciel. Implémente les patterns MVC, DAO et Observer.
+Application de bureau Java (Swing) pour une **boutique de fleurs en ligne**, réalisée en équipe dans le cadre d'un cours de Génie Logiciel. Elle met en œuvre les patrons **MVC**, **DAO** et **Observer**, avec une base **SQLite** et une suite de **168 tests JUnit 5**.
 
 ## Fonctionnalités
 
-- Gestion des produits (fleurs, bouquets, articles)
-- Gestion des utilisateurs (clients, fleuristes)
-- Système de commandes et panier
-- Personnalisation de bouquets
-- Interface graphique Swing (`.form`)
+- Création de compte et connexion (client ou fleuriste), comptes stockés dans SQLite
+- Accueil client : personnalisation de bouquet, panier, avis
+- Personnalisation de bouquet : choix des fleurs, du papier et du vase, description mise à jour en direct
+- Panier synchronisé entre les vues grâce au patron Observer
+- Modèle métier : fleurs (`Rose`, `Tulipe`, `Orchidee`…), `Bouquet`, `Produit`, `Commande`, `Client`, `Fleuriste`
+- Interface Swing conçue avec l'éditeur de formulaires de NetBeans (fichiers `.form`)
 
 ## Architecture
 
-| Couche | Classes |
-|--------|---------|
-| **Modèle** | `Fleur`, `Bouquet`, `Commande`, `Panier`, `Utilisateur` |
-| **DAO** | `ProduitDAO`, `CommandeDAO`, `UtilisateurDAO` |
-| **Vue** | `VueAccueilClient`, `VuePanierClient`, `VueConnexion`… |
-| **Contrôleur** | `GestionProduits`, `GestionCommandes`, `GestionUtilisateurs` |
-| **Pattern Observer** | `Observable`, `Observer` |
+```mermaid
+flowchart LR
+    subgraph Vue["Vue — Swing (package Vues)"]
+        V1[VueCreationDeCompte]
+        V2[VueConnexion]
+        V3[VueAccueilClient]
+        V4[VuePersonnalisationBouquetClient]
+        V5[VuePanierClient]
+    end
+    subgraph Ctrl["Contrôleur (package Controller)"]
+        C[Controller]
+        O[Observable]
+    end
+    subgraph Modele["Modèle (package model)"]
+        P[Panier]
+        B[Bouquet]
+        F[FleurAbstraite<br/>Rose, Tulipe, …]
+        U[Utilisateur<br/>Client, Fleuriste]
+    end
+    subgraph Services["Services"]
+        GU[GestionUtilisateurs]
+        GP[GestionProduits]
+        GC[GestionCommandes]
+    end
+    subgraph DAO["DAO (JDBC)"]
+        UD[UtilisateurDAO]
+        PD[ProduitDAO]
+        CD[CommandeDAO]
+    end
+    DB[(SQLite<br/>utilisateurs.db)]
+
+    V4 & V5 -->|"ajouter / enlever"| C
+    C -->|hérite de| O
+    O -.->|"miseAJour(panier)"| V4 & V5
+    C --> P
+    P --> B --> F
+    V1 & V2 --> GU --> UD --> DB
+    PD & CD --> DB
+```
+
+### Patron Observer : ajout d'un bouquet au panier
+
+```mermaid
+sequenceDiagram
+    actor Client
+    participant VP as VuePersonnalisationBouquetClient
+    participant C as Controller (Observable)
+    participant P as Panier
+    participant VPa as VuePanierClient
+    Client->>VP: clic « Validez et ajouter au panier »
+    VP->>C: ajouter(bouquet)
+    C->>P: ajouterBouquet(bouquet)
+    C-->>VP: miseAJour(panier)
+    C-->>VPa: miseAJour(panier)
+    Note over VP,VPa: chaque vue abonnée réaffiche le contenu du panier
+```
+
+### Navigation entre les vues
+
+```mermaid
+flowchart LR
+    A["VueCreationDeCompte<br/>(point d'entrée)"] -->|client| H[VueAccueilClient]
+    A -->|fleuriste| F[VueDetailsBoutiqueFleuriste]
+    A <--> L[VueConnexion]
+    L -->|connexion réussie| H
+    H --> PB[VuePersonnalisationBouquetClient]
+    H --> PA[VuePanierClient]
+    H --> AV[VueAvisClient]
+    H -->|déconnexion| L
+```
 
 ## Structure
 
 ```
-├── *.java / *.class          # Sources Java
-├── vues/                     # Interfaces Swing (.form)
-├── pom.xml                   # Maven
-├── utilisateurs.db           # Base de données SQLite
-└── tests/                    # TestFleurAbstraite, TestProduitDao…
+src/
+├── main/java/
+│   ├── EBoutiqueDeFleurs.java   # point d'entrée (ouvre VueCreationDeCompte)
+│   ├── Controller/              # Controller, Observable
+│   ├── Vues/                    # vues Swing (.java + .form NetBeans), interface Observer
+│   ├── model/                   # fleurs, Bouquet, Panier, Produit, Commande, utilisateurs
+│   ├── services/                # GestionUtilisateurs, GestionProduits, GestionCommandes
+│   └── dao/                     # UtilisateurDAO, ProduitDAO, CommandeDAO (JDBC)
+├── main/resources/images/       # icônes de l'interface
+└── test/java/                   # 15 classes de test JUnit 5 + Mockito
 ```
 
-## Compilation & Exécution
+## Compilation et exécution
+
+Prérequis : JDK 21 et Maven 3.8 ou plus récent.
 
 ```bash
 mvn compile
 mvn exec:java -Dexec.mainClass="EBoutiqueDeFleurs"
 ```
 
-Ou ouvrir le projet dans **NetBeans** / **IntelliJ IDEA**.
+La base `utilisateurs.db` est créée dans le dossier courant au premier lancement (elle n'est pas versionnée). Le projet s'ouvre aussi directement dans NetBeans ou IntelliJ IDEA.
 
 ## Tests
 
@@ -51,92 +122,18 @@ mvn verify        # compile, lance les 168 tests JUnit 5 et produit le rapport J
 - Rapport de couverture : `target/site/jacoco/index.html`.
 - `testPersonnalisationBouquet` ouvre une fenêtre Swing : il faut un affichage. Sur une machine sans écran (CI, serveur), lancer `xvfb-run -a mvn verify`.
 
+## Limites connues
+
+Projet pédagogique, pas une application de production :
+
+- les mots de passe sont stockés en clair dans SQLite ;
+- `CommandeDAO` enregistre le panier sous forme de résumé JSON, mais ne reconstruit pas les bouquets à la relecture ;
+- côté fleuriste, `VueDetailsBoutiqueFleuriste` et `VueAjoutBouquetBoutique` sont des maquettes sans action (la seconde n'est ouverte nulle part).
+
+## Équipe
+
+Projet réalisé à quatre (voir l'historique git) : Bahdjjaa, Alicia Abib, douniahalit et yanimohellebi26.
+
 ## Technologies
 
-`Java` · `Swing` · `Maven` · `SQLite` · `DAO` · `MVC` · `Observer Pattern`
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/Bahdjjaa/GenieLogiciel.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.com/Bahdjjaa/GenieLogiciel/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+`Java 21` · `Swing` · `Maven` · `SQLite` · `JUnit 5` · `Mockito` · `JaCoCo` · `MVC` · `DAO` · `Observer`
