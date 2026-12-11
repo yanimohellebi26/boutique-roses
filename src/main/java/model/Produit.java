@@ -53,6 +53,9 @@ public class Produit implements Article {
     }
 
     public void setPrix(double prix) {
+        if (prix < 0) {
+            throw new IllegalArgumentException("Le prix ne peut pas être négatif.");
+        }
         this.prix = prix;
     }
 
@@ -61,6 +64,9 @@ public class Produit implements Article {
     }
 
     public void setQuantite(int quantite) {
+        if (quantite < 0) {
+            throw new IllegalArgumentException("La quantité ne peut pas être négative.");
+        }
         this.quantite = quantite;
     }
 

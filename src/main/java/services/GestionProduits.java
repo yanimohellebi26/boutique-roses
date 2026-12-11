@@ -17,6 +17,9 @@ public class GestionProduits {
         if (produit == null) {
             throw new IllegalArgumentException("Le produit ne peut pas être null.");
         }
+        if (rechercherProduitParId(produit.getId()) != null) {
+            throw new IllegalArgumentException("Un produit avec cet ID existe déjà.");
+        }
         produits.add(produit);
     }
 

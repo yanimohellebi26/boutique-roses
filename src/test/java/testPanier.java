@@ -3,6 +3,7 @@
 import model.Article;
 import model.Bouquet;
 import model.Panier;
+import model.PanierVideException;
 import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -56,12 +57,14 @@ public void testAjouterArticleNull() {
 }
 
 @Test
-public void testSupprimerArticle() {
+public void testSupprimerArticle() throws PanierVideException {
     Panier panier = new Panier();
     Bouquet mockArticle = mock(Bouquet.class);
 
     panier.ajouterBouquet(mockArticle);
     panier.ajouterBouquet(mockArticle);
+    panier.supprimerBouquet();
+    panier.supprimerBouquet();
 
     assertEquals(0, panier.getArticles().size(), "Le panier doit être vide après la suppression de l'article.");
     assertFalse(panier.getArticles().contains(mockArticle), "Le panier ne doit plus contenir l'article supprimé.");
@@ -139,7 +142,8 @@ public void testGettersHerites() {
     Panier panier = new Panier();
 
     assertEquals("Panier", panier.getNom(), "Le nom du panier doit être 'Panier'.");
-    assertEquals("Panier contenant des articles divers", panier.getDescription(), "La description du panier doit être correcte.");
+    // La description d'un panier est la concaténation de ses bouquets : vide pour un panier vide
+    assertEquals("", panier.getDescription(), "La description d'un panier vide doit être vide.");
     assertEquals(0.0, panier.getPrix(), 0.01, "Le prix du panier doit être 0 pour un panier vide.");
 }
 

@@ -90,11 +90,12 @@ public void testCalculerPrixTotalQuantiteZero() {
 }
 
 @Test
-public void testPrixNegatif() {
+public void testPrixNul() {
+    // Un prix négatif est refusé (voir testSetPrixNegatif) ; un prix nul reste accepté
     Produit produit = new Produit();
-    produit.setPrix(-1.0);
+    produit.setPrix(0.0);
 
-    assertEquals(-1.0, produit.getPrix(), "Le prix peut être négatif");
+    assertEquals(0.0, produit.getPrix(), "Un prix nul doit être accepté");
 }
 
 @Test

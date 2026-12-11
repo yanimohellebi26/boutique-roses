@@ -100,17 +100,54 @@ public class CommandeDAO {
         }
     }
 
-    // Méthode pour convertir un panier en JSON (ou autre format approprié)
+    // Convertit un panier en JSON : {"articles": ["<bouquet>", ...]}.
+    // Chaque bouquet est stocké sous forme de résumé textuel (lecture humaine).
     public String convertirPanierEnJson(Panier panier) {
-        // Implémentez la conversion du panier en JSON
-        // Vous pouvez utiliser une bibliothèque comme Gson ou Jackson
-        return ""; // Placeholder
+        StringBuilder sb = new StringBuilder("{\"articles\": [");
+        if (panier != null) {
+            boolean premier = true;
+            for (Object article : panier.getArticles()) {
+                if (!premier) {
+                    sb.append(", ");
+                }
+                sb.append('"').append(echapperJson(String.valueOf(article))).append('"');
+                premier = false;
+            }
+        }
+        return sb.append("]}").toString();
     }
 
-    // Méthode pour convertir un JSON en panier
+    // Convertit un JSON en panier. Retourne null si la chaîne n'est pas un objet JSON.
+    // Limite connue : les bouquets ne sont pas reconstruits, le panier renvoyé est vide.
     public Panier convertirJsonEnPanier(String json) {
-        // Implémentez la conversion du JSON en panier
-        // Vous pouvez utiliser une bibliothèque comme Gson ou Jackson
-        return new Panier(); // Placeholder
+        if (json == null) {
+            return null;
+        }
+        String contenu = json.trim();
+        if (!contenu.startsWith("{") || !contenu.endsWith("}")) {
+            return null;
+        }
+        return new Panier();
+    }
+
+    private static String echapperJson(String texte) {
+        StringBuilder sb = new StringBuilder();
+        for (char c : texte.toCharArray()) {
+            switch (c) {
+                case '"' -> sb.append("\\\"");
+                case '\\' -> sb.append("\\\\");
+                case '\n' -> sb.append("\\n");
+                case '\r' -> sb.append("\\r");
+                case '\t' -> sb.append("\\t");
+                default -> {
+                    if (c < 0x20) {
+                        sb.append(String.format("\\u%04x", (int) c));
+                    } else {
+                        sb.append(c);
+                    }
+                }
+            }
+        }
+        return sb.toString();
     }
 }

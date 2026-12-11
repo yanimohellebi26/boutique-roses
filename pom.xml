@@ -84,6 +84,21 @@
                 </configuration>
             </plugin>
 
+            <!-- Maven Surefire Plugin : version récente pour JUnit 5, et motifs
+                 élargis car plusieurs classes de test commencent par "test" en minuscule -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <includes>
+                        <include>**/Test*.java</include>
+                        <include>**/test*.java</include>
+                        <include>**/*Test.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
+
             <!-- JaCoCo Plugin -->
             <plugin>
                 <groupId>org.jacoco</groupId>

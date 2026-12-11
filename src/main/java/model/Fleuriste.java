@@ -21,6 +21,9 @@ public class Fleuriste extends Utilisateur {
     }
 
     public void setBoutique(String boutique) {
+        if (boutique == null || boutique.isBlank()) {
+            throw new IllegalArgumentException("La boutique ne peut pas être nulle ou vide.");
+        }
         this.boutique = boutique;
     }
 

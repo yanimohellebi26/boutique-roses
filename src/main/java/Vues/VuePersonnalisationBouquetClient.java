@@ -23,6 +23,7 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame impleme
      */
     public VuePersonnalisationBouquetClient(VueAccueilClient v,Controller c) {
         initComponents();
+        nommerComposants();
         this.bouquet = new Bouquet();
         this.vue = v;
         this.m_controller = c;
@@ -31,6 +32,15 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame impleme
         initFleurs();
         initPapiers();
         initVases();
+    }
+
+    // Noms des composants, utilisés par les tests d'interface pour les retrouver
+    private void nommerComposants(){
+        FleursComboBox.setName("FleursComboBox");
+        PapierComboBox.setName("PapierComboBox");
+        VaseComboBox.setName("VaseComboBox");
+        DescriptionTextArea.setName("DescriptionTextArea");
+        ValiderBtn.setName("ValiderBtn");
     }
 
     private void initFleurs(){

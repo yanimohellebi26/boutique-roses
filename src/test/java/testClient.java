@@ -2,6 +2,7 @@ import model.Client;
 import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -40,8 +41,10 @@ public void testGettersSettersPreferences() {
 public void testToString() {
     Client client = new Client(1, "Dupont", "Jean", "jean.dupont@example.com", "motdepasse123", "123 rue de Paris", "Préférence A");
 
-    String expected = "Utilisateur{id=1, nom='Dupont', prenom='Jean', email='jean.dupont@example.com', motDePasse='motdepasse123', adresse='123 rue de Paris'}, preferences='Préférence A'";
+    // Le mot de passe n'apparaît volontairement pas dans toString (cf. Utilisateur.toString)
+    String expected = "Utilisateur{id=1, nom='Dupont', prenom='Jean', email='jean.dupont@example.com', adresse='123 rue de Paris'}, preferences='Préférence A'";
     assertEquals(expected, client.toString(), "La méthode toString doit retourner une chaîne correctement formatée.");
+    assertFalse(client.toString().contains("motdepasse123"), "toString ne doit pas exposer le mot de passe.");
 }
 
 @Test

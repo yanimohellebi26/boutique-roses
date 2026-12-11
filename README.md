@@ -42,8 +42,12 @@ Ou ouvrir le projet dans **NetBeans** / **IntelliJ IDEA**.
 ## Tests
 
 ```bash
-mvn test
+mvn verify        # compile, lance les 168 tests JUnit 5 et produit le rapport JaCoCo
 ```
+
+- 15 classes de test (JUnit 5 + Mockito) : modèle, DAO (connexions JDBC simulées), services et une vue Swing.
+- Rapport de couverture : `target/site/jacoco/index.html`.
+- `testPersonnalisationBouquet` ouvre une fenêtre Swing : il faut un affichage. Sur une machine sans écran (CI, serveur), lancer `xvfb-run -a mvn verify`.
 
 ## Technologies
 

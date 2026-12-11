@@ -118,6 +118,9 @@ public void testRechercherProduitsParCategorie_Succes() {
     Produit produit3 = mock(Produit.class);
 
     // Configuration des catégories des produits
+    when(produit1.getId()).thenReturn(1);
+    when(produit2.getId()).thenReturn(2);
+    when(produit3.getId()).thenReturn(3);
     when(produit1.getCategorie()).thenReturn("Fleurs");
     when(produit2.getCategorie()).thenReturn("Bouquets");
     when(produit3.getCategorie()).thenReturn("Fleurs");
@@ -146,6 +149,8 @@ public void testRechercherProduitsParCategorie_Vide() {
     Produit produit2 = mock(Produit.class);
 
     // Configuration des catégories des produits
+    when(produit1.getId()).thenReturn(1);
+    when(produit2.getId()).thenReturn(2);
     when(produit1.getCategorie()).thenReturn("Bouquets");
     when(produit2.getCategorie()).thenReturn("Plantes");
 
@@ -170,6 +175,8 @@ public void testRechercherProduitsParCategorie_Null() {
     Produit produit2 = mock(Produit.class);
 
     // Configuration des catégories des produits
+    when(produit1.getId()).thenReturn(1);
+    when(produit2.getId()).thenReturn(2);
     when(produit1.getCategorie()).thenReturn("Bouquets");
     when(produit2.getCategorie()).thenReturn("Fleurs");
 
@@ -210,6 +217,8 @@ public void testRechercherProduitsParCategorie() {
     GestionProduits gestionProduits = new GestionProduits();
     Produit produit1 = mock(Produit.class);
     Produit produit2 = mock(Produit.class);
+    when(produit1.getId()).thenReturn(1);
+    when(produit2.getId()).thenReturn(2);
     when(produit1.getCategorie()).thenReturn("Fleurs");
     when(produit2.getCategorie()).thenReturn("Bouquets");
 
@@ -407,6 +416,8 @@ public void testGetTousLesProduits_AvecProduits() {
     // Création de produits mockés
     Produit produit1 = mock(Produit.class);
     Produit produit2 = mock(Produit.class);
+    when(produit1.getId()).thenReturn(1);
+    when(produit2.getId()).thenReturn(2);
 
     // Ajout des produits
     gestionProduits.ajouterProduit(produit1);

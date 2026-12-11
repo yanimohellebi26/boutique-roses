@@ -97,7 +97,7 @@ public void testSelectionVase() {
     VueAccueilClient vue = new VueAccueilClient();
 
     VuePersonnalisationBouquetClient v = new VuePersonnalisationBouquetClient(vue, m_controller);
-    JButton b = (JButton) TestUtils.getChildNamed(v," ValiderBtn");
+    JButton b = (JButton) TestUtils.getChildNamed(v,"ValiderBtn");
     JTextArea t = (JTextArea) TestUtils.getChildNamed(v, "DescriptionTextArea");
     b.doClick();
     String description = t.getText();
