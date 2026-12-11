@@ -1,5 +1,7 @@
 # Boutique de Fleurs — Génie Logiciel
 
+[![CI](https://github.com/yanimohellebi26/boutique-roses/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/boutique-roses/actions/workflows/ci.yml)
+
 Application de gestion d'une **boutique de fleurs en ligne** développée en Java dans le cadre du cours de Génie Logiciel. Implémente les patterns MVC, DAO et Observer.
 
 ## Fonctionnalités
