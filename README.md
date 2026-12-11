@@ -134,6 +134,10 @@ Projet pédagogique, pas une application de production :
 
 Projet réalisé à quatre (voir l'historique git) : Bahdjjaa, Alicia Abib, douniahalit et yanimohellebi26.
 
+## Licence
+
+[MIT](LICENSE).
+
 ## Technologies
 
 `Java 21` · `Swing` · `Maven` · `SQLite` · `JUnit 5` · `Mockito` · `JaCoCo` · `MVC` · `DAO` · `Observer`
