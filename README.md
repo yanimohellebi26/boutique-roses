@@ -97,7 +97,7 @@ src/
 │   ├── model/                   # fleurs, Bouquet, Panier, Produit, Commande, utilisateurs
 │   ├── services/                # GestionUtilisateurs, GestionProduits, GestionCommandes
 │   └── dao/                     # UtilisateurDAO, ProduitDAO, CommandeDAO (JDBC)
-├── main/resources/images/       # icônes de l'interface
+├── main/resources/images/       # icônes et photos de l'interface
 └── test/java/                   # 15 classes de test JUnit 5 + Mockito
 ```
 
@@ -137,6 +137,8 @@ Projet réalisé à quatre (voir l'historique git) : Bahdjjaa, Alicia Abib, doun
 ## Licence
 
 [MIT](LICENSE).
+
+Photos de l'interface (`marche-fleurs`, `boutique-fleuriste`, `bouquet-vase`, `bouquet-panier`, `rose`, `rosiers-en-pot`) : images générées par IA (Gemini 2.5 Flash Image), aucun lieu réel.
 
 ## Technologies
 

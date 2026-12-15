@@ -28,7 +28,7 @@ public class VueConnexion extends javax.swing.JFrame /*implements ObserverConnex
     
     
     private void initImages(){
-        ImageIcon originalImage1 = new javax.swing.ImageIcon(getClass().getResource("/images/street-market.png"));
+        ImageIcon originalImage1 = new javax.swing.ImageIcon(getClass().getResource("/images/marche-fleurs.jpg"));
         ImageIcon resizedImage1 = new javax.swing.ImageIcon(originalImage1.getImage().getScaledInstance(300, 300, java.awt.Image.SCALE_SMOOTH));
         FlowerShopLabel.setIcon(resizedImage1);
        

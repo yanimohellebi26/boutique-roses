@@ -29,7 +29,7 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
     
     
     void initImages(){
-        ImageIcon originalImage1 = new javax.swing.ImageIcon(getClass().getResource("/images/flower2.png"));
+        ImageIcon originalImage1 = new javax.swing.ImageIcon(getClass().getResource("/images/rose.jpg"));
         ImageIcon resizedImage1 = new javax.swing.ImageIcon(originalImage1.getImage().getScaledInstance(30, 30, java.awt.Image.SCALE_SMOOTH));
         Fleur1.setIcon(resizedImage1);
         Fleur2.setIcon(resizedImage1);
@@ -38,7 +38,7 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
         Fleur5.setIcon(resizedImage1);
         Fleur6.setIcon(resizedImage1);
         
-        ImageIcon originalImage2 = new javax.swing.ImageIcon(getClass().getResource("/images/plant-pot.png"));
+        ImageIcon originalImage2 = new javax.swing.ImageIcon(getClass().getResource("/images/rosiers-en-pot.jpg"));
         ImageIcon resizedImage2 = new javax.swing.ImageIcon(originalImage2.getImage().getScaledInstance(150, 150, java.awt.Image.SCALE_SMOOTH));
         Pots.setIcon(resizedImage2);
     }
