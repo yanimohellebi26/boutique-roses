@@ -75,11 +75,11 @@ public class VuePersonnalisationBouquetClient extends javax.swing.JFrame impleme
         ImageIcon resizedImage1 = new javax.swing.ImageIcon(originalImage1.getImage().getScaledInstance(24, 24, java.awt.Image.SCALE_SMOOTH));
         LabelAccueil.setIcon(resizedImage1);
         
-        ImageIcon originalImage3 = new javax.swing.ImageIcon(getClass().getResource("/images/flower-pot.png"));
+        ImageIcon originalImage3 = new javax.swing.ImageIcon(getClass().getResource("/images/bouquet-vase.jpg"));
         ImageIcon resizedImage3 = new javax.swing.ImageIcon(originalImage3.getImage().getScaledInstance(80, 80, java.awt.Image.SCALE_SMOOTH));
         Pot1.setIcon(resizedImage3);
         
-        ImageIcon originalImage4 = new javax.swing.ImageIcon(getClass().getResource("/images/flower-basket.png"));
+        ImageIcon originalImage4 = new javax.swing.ImageIcon(getClass().getResource("/images/bouquet-panier.jpg"));
         ImageIcon resizedImage4 = new javax.swing.ImageIcon(originalImage4.getImage().getScaledInstance(80, 80, java.awt.Image.SCALE_SMOOTH));
         Pot2.setIcon(resizedImage4);
     }

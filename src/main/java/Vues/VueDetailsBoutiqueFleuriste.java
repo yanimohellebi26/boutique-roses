@@ -20,7 +20,7 @@ public class VueDetailsBoutiqueFleuriste extends javax.swing.JFrame {
     }
     
     void initImages(){
-        ImageIcon originalImage = new javax.swing.ImageIcon(getClass().getResource("/images/flower-shop2.png"));
+        ImageIcon originalImage = new javax.swing.ImageIcon(getClass().getResource("/images/boutique-fleuriste.jpg"));
         ImageIcon resizedImage = new javax.swing.ImageIcon(originalImage.getImage().getScaledInstance(100, 100, java.awt.Image.SCALE_SMOOTH));
         ImgLabel.setIcon(resizedImage);
     }
