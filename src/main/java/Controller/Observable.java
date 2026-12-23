@@ -6,6 +6,7 @@ package Controller;
 
 import Vues.Observer;
 import java.util.ArrayList;
+import model.Bouquet;
 import model.Panier;
 
 
@@ -30,12 +31,30 @@ public abstract class Observable {
     }
     
     /*
+    Retirer un observateur de la liste (vue refermée)
+    @param o l'observateur à retirer
+    */
+    public void desabonne(Observer o){
+        m_observers.remove(o);
+    }
+    
+    /*
     Notifie les observateurs que le panier a changé
-    @param p le panier qui vient d'ê
+    @param p le panier qui vient d'être modifié
     */
     protected final void notifie(Panier p){
-        for(Observer o : m_observers){
+        for(Observer o : new ArrayList<>(m_observers)){
             o.miseAJour(p);
+        }
+    }
+    
+    /*
+    Notifie les observateurs que le bouquet en cours de composition a changé
+    @param b le bouquet en cours
+    */
+    protected final void notifieBouquet(Bouquet b){
+        for(Observer o : new ArrayList<>(m_observers)){
+            o.bouquetModifie(b);
         }
     }
     

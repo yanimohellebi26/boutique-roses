@@ -106,7 +106,7 @@ public class VueDetailsBoutiqueFleuriste extends javax.swing.JFrame {
         jTextField3.setText("Rue");
 
         jTextField4.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField4.setText("Code postale");
+        jTextField4.setText("Code postal");
 
         jLabel5.setFont(new java.awt.Font("Liberation Sans", 1, 15)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 0, 0));

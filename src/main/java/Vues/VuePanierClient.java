@@ -6,14 +6,25 @@ package Vues;
 
 
 import Controller.Controller;
+import java.awt.GridLayout;
+import java.util.List;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import model.Bouquet;
 import model.Panier;
+import model.Prix;
 
 public class VuePanierClient extends javax.swing.JFrame implements Observer {
 
     private VueAccueilClient vue;
     private Panier panier;
     private Controller m_controller;
-    
+    private final JPanel etal = new JPanel(); // les bouquets du panier, côte à côte
+    private final JLabel TotalLabel = new JLabel();
+    private final JTextArea MessageLabel = Theme.message();
+
     /**
      * Creates new form VuePanierClient
      */
@@ -22,7 +33,38 @@ public class VuePanierClient extends javax.swing.JFrame implements Observer {
         this.vue = v;
         this.panier = p;
         this.m_controller = c;
+        habiller();
         this.m_controller.abonne(this);
+        miseAJour(p);
+    }
+
+    private void habiller(){
+        DescPanier.setName("DescPanier");
+        etal.setName("EtalPanier");
+        EnleverBtn.setName("EnleverBtn");
+        Theme.titre(jLabel1, "Votre panier");
+        Theme.recapitulatif(DescPanier, jScrollPane1);
+        Theme.total(TotalLabel);
+        Theme.boutonPrincipal(jButton1, "Commander");
+        Theme.bouton(EnleverBtn, "Retirer le dernier bouquet");
+        Theme.bouton(AcceuilBtn, "Retour à l'accueil");
+        jButton1.addActionListener(e -> Theme.dire(MessageLabel,
+                "La commande n'est pas encore reliée à cet écran : rien n'a été envoyé.", false));
+
+        etal.setOpaque(false);
+        JScrollPane defilement = new JScrollPane(etal);
+        Theme.defilement(defilement);
+        defilement.setBorder(null);
+
+        Theme.Colonne commandes = new Theme.Colonne()
+                .ajouter(jLabel1, 0)
+                .etirer(jScrollPane1, 18)
+                .ajouter(TotalLabel, 14)
+                .ajouter(MessageLabel, 8)
+                .ajouter(jButton1, 4)
+                .ajouter(EnleverBtn, 10)
+                .ajouter(AcceuilBtn, 10);
+        Theme.composer(this, "Votre panier", commandes, 280, defilement);
     }
 
     /**
@@ -135,14 +177,13 @@ public class VuePanierClient extends javax.swing.JFrame implements Observer {
     }// </editor-fold>//GEN-END:initComponents
 
     private void EnleverBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EnleverBtnActionPerformed
-        DescPanier.setText("");
         m_controller.enlever();
     }//GEN-LAST:event_EnleverBtnActionPerformed
 
     private void AcceuilBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AcceuilBtnActionPerformed
-        this.setVisible(false);
+        m_controller.desabonne(this);
         vue.setVisible(true);
-        
+        this.dispose();
     }//GEN-LAST:event_AcceuilBtnActionPerformed
 
  
@@ -158,7 +199,33 @@ public class VuePanierClient extends javax.swing.JFrame implements Observer {
 
     @Override
     public void miseAJour(Panier p) {
-        String desc =  this.DescPanier.getText();
-        this.DescPanier.setText(desc + "\n" +p.getDescription() + "\n");
+        List<Bouquet> bouquets = p.getArticles();
+        boolean vide = bouquets.isEmpty();
+        DescPanier.setText(vide ? "Aucun bouquet. Composez-en un depuis l'accueil." : p.getDescription());
+        DescPanier.setCaretPosition(0);
+        TotalLabel.setText("Total : " + Prix.format(p.calculerPrixTotal()));
+        MessageLabel.setText("");
+        jButton1.setEnabled(!vide);
+        EnleverBtn.setEnabled(!vide);
+
+        etal.removeAll();
+        // Trois bouquets par rangée ; au-delà, l'étal défile
+        etal.setLayout(new GridLayout(0, Math.max(1, Math.min(3, bouquets.size())), 0, 12));
+        int numero = 1;
+        for (Bouquet b : bouquets) {
+            DessinBouquet dessin = new DessinBouquet("Bouquet " + numero++);
+            dessin.montrer(b);
+            etal.add(dessin);
+        }
+        if (vide) {
+            // Un vase qui attend son bouquet
+            Bouquet attente = new Bouquet();
+            attente.setVase("Vase en verre");
+            DessinBouquet dessin = new DessinBouquet("");
+            dessin.montrer(attente);
+            etal.add(dessin);
+        }
+        etal.revalidate();
+        etal.repaint();
     }
 }

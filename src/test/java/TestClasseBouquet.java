@@ -87,7 +87,7 @@ void testToString() {
     bouquet.setVase("Vase en verre");
 
     // Construction de la chaîne attendue
-   String expected = "Bouquet :\n" + rose.toString()+"\n"+tulipe.toString()+"\n"+"Papier :Papier kraft\nVase :Vase en verre\nPrix total : "+bouquet.calculerPrixTotal()+" €";
+   String expected = "Bouquet :\n" + rose.toString()+"\n"+tulipe.toString()+"\n"+"Papier : Papier kraft\nVase : Vase en verre\nPrix total : 4,00 €";
     String result = bouquet.toString();
     assertEquals(expected.trim(), result.trim(), "La méthode toString doit retourner une chaîne formatée correctement.");
 }

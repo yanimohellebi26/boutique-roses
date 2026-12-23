@@ -114,7 +114,7 @@ public void testToStringAvecArticlesMultiples() {
     String result = panier.toString();
     assertTrue(result.contains("Article 1"), "La méthode toString doit inclure 'Article 1'.");
     assertTrue(result.contains("Article 2"), "La méthode toString doit inclure 'Article 2'.");
-    assertTrue(result.contains("Prix total : 25.0 €"), "La méthode toString doit inclure le prix total correct.");
+    assertTrue(result.contains("Prix total : 25,00 €"), "La méthode toString doit inclure le prix total correct.");
 }
 
 
@@ -125,7 +125,7 @@ public void testPanierVide() {
     assertEquals(0.0, panier.calculerPrixTotal(), 0.01, "Le prix total d'un panier vide doit être 0.");
     String result = panier.toString();
     assertTrue(result.contains("Contenu du panier :"), "La méthode toString doit contenir 'Contenu du panier :' pour un panier vide.");
-    assertTrue(result.contains("Prix total : 0.0 €"), "La méthode toString doit indiquer un prix total de 0 pour un panier vide.");
+    assertTrue(result.contains("Prix total : 0,00 €"), "La méthode toString doit indiquer un prix total de 0 pour un panier vide.");
 }
 
 

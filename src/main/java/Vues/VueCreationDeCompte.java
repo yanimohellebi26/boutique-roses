@@ -8,7 +8,10 @@ import dao.UtilisateurDAO;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.*;
+import model.Lys;
 import model.Client;
 import model.Fleuriste;
 import model.Utilisateur;
@@ -17,32 +20,54 @@ import services.GestionUtilisateurs;
 public class VueCreationDeCompte extends javax.swing.JFrame {
     
     private String url = "jdbc:sqlite:utilisateurs.db";
+    private final JTextArea MessageLabel = Theme.message();
+    private final ButtonGroup roles = new ButtonGroup();
 
     /**
      * Creates new form VueCreationDeCompte
      */
     public VueCreationDeCompte() {
         initComponents();
-        // Ajouter controller 
-        initImages();
+        habiller();
     }
     
     
-    void initImages(){
-        ImageIcon originalImage1 = new javax.swing.ImageIcon(getClass().getResource("/images/rose.jpg"));
-        ImageIcon resizedImage1 = new javax.swing.ImageIcon(originalImage1.getImage().getScaledInstance(30, 30, java.awt.Image.SCALE_SMOOTH));
-        Fleur1.setIcon(resizedImage1);
-        Fleur2.setIcon(resizedImage1);
-        Fleur3.setIcon(resizedImage1);
-        Fleur4.setIcon(resizedImage1);
-        Fleur5.setIcon(resizedImage1);
-        Fleur6.setIcon(resizedImage1);
-        
-        ImageIcon originalImage2 = new javax.swing.ImageIcon(getClass().getResource("/images/rosiers-en-pot.jpg"));
-        ImageIcon resizedImage2 = new javax.swing.ImageIcon(originalImage2.getImage().getScaledInstance(150, 150, java.awt.Image.SCALE_SMOOTH));
-        Pots.setIcon(resizedImage2);
+    private void habiller(){
+        Theme.titre(jLabel1, "Créez votre compte");
+        for(JTextField champ : champs()){
+            Theme.champ(champ);
+        }
+        Theme.choix(ClientCheckBox);
+        Theme.choix(FleuristeCheckBox);
+        roles.add(ClientCheckBox);
+        roles.add(FleuristeCheckBox);
+        Theme.boutonPrincipal(CreerCompteBtn, "Créer le compte");
+        Theme.bouton(AnnulerBtn, "Effacer");
+        Theme.etiquette(jLabel4);
+        Theme.bouton(ConnecterBtn, "Se connecter");
+        double[] moities = {1, 1};
+
+        Theme.Colonne commandes = new Theme.Colonne()
+                .ajouter(jLabel1, 0)
+                .ajouter(Theme.rangee(12, moities, ClientCheckBox, FleuristeCheckBox), 16)
+                .ajouter(Theme.rangee(12, moities,
+                        Theme.legende("Prénom", PrenomTextField), Theme.legende("Nom", NomTextField)), 14)
+                .ajouter(Theme.legende("E-mail", EmailTextField), 12)
+                .ajouter(Theme.legende("Mot de passe", MDPField), 12)
+                .ajouter(Theme.rangee(12, new double[]{1, 3, 1.5}, Theme.legende("N°", NumRueField),
+                        Theme.legende("Rue", RueField), Theme.legende("Code postal", CPField)), 12)
+                .ajouter(MessageLabel, 12)
+                .ajouter(Theme.rangee(10, new double[]{1, 0}, CreerCompteBtn, AnnulerBtn), 4)
+                .ressort()
+                .ajouter(Theme.rangee(10, new double[]{1, 0}, jLabel4, ConnecterBtn), 0);
+        Theme.composer(this, "Créer un compte", commandes, 440, new PlancheHerbier(List.of(new Lys()), 1));
+        getRootPane().setDefaultButton(CreerCompteBtn);
     }
-    
+
+    private JTextField[] champs(){
+        return new JTextField[]{EmailTextField, MDPField, NomTextField, PrenomTextField, NumRueField, RueField, CPField};
+    }
+
     String getEmail(){
         return EmailTextField.getText();   
     }
@@ -68,19 +93,19 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
     boolean EmailValide(){
         String email = EmailTextField.getText();
         String Emailvalide = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
-        return !email.trim().isEmpty() && !email.equals("E-mail") && email.matches(Emailvalide);
+        return !email.trim().isEmpty() && email.matches(Emailvalide);
     }
     
     // Méthode pour tester si l'utilisateur a entrer son Nom
     boolean NomValide(){
         String nom = NomTextField.getText();
-        return !nom.trim().isEmpty() &&!nom.equals("Nom");
+        return !nom.trim().isEmpty();
     }
     
     // Méthode pour tester si l'utilisateur a entrer son Prénom
     boolean PrenomValide(){
         String prenom = PrenomTextField.getText();
-        return !prenom.trim().isEmpty() && !prenom.equals("Prénom");
+        return !prenom.trim().isEmpty();
     }
     
     // Méthode pour tester si l'utilisateur a entrer son Mot de passe
@@ -104,15 +129,11 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
     }
     
     void resetAll(){
-        EmailTextField.setText("E-mail");
-        NomTextField.setText("Nom");
-        PrenomTextField.setText("Prénom");
-        MDPField.setText("motdepasse");
-        NumRueField.setText("N°Rue");
-        RueField.setText("Rue");
-        CPField.setText("Code postale");
-        FleuristeCheckBox.setSelected(false);
-        ClientCheckBox.setSelected(false);
+        for(JTextField champ : champs()){
+            champ.setText("");
+        }
+        roles.clearSelection();
+        MessageLabel.setText("");
     }
 
     /**
@@ -235,7 +256,7 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
         RueField.setPreferredSize(new java.awt.Dimension(100, 30));
 
         CPField.setBackground(new java.awt.Color(255, 255, 255));
-        CPField.setText("Code postale");
+        CPField.setText("Code postal");
         CPField.setPreferredSize(new java.awt.Dimension(100, 30));
 
         Fleur5.setPreferredSize(new java.awt.Dimension(30, 30));
@@ -383,32 +404,32 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void CreerCompteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreerCompteBtnActionPerformed
-        if(!EmailValide()){
-            JOptionPane.showMessageDialog(PanelCreationDeCompte, "Vous n'avez pas entrer un E-MAIL Valide");
-        }
-        
-        if(!NomValide()){
-            JOptionPane.showMessageDialog(PanelCreationDeCompte, "Vous n'avez pas entrer votre NOM");
-        }
-        
-        if(!PrenomValide()){
-            JOptionPane.showMessageDialog(PanelCreationDeCompte, "Vous n'avez pas entrer votre PRÉNOM");
-        }
-        
-        if(!MDPValide()){
-            JOptionPane.showMessageDialog(PanelCreationDeCompte, "Vous n'avez pas entrer un MOT DE PASSE Valide");
-        }
-        
-        if(!AdresseValide()){
-            JOptionPane.showMessageDialog(PanelCreationDeCompte, "Vous n'avez pas entrer une ADRESSE Valide");
-        }
-        
+        // Un seul message, qui nomme tout ce qui reste à corriger
+        List<String> manques = new ArrayList<>();
         if(!CheckFleuriste() && !CheckClient()){
-            JOptionPane.showMessageDialog(PanelCreationDeCompte, "Choisissez votre rôle : fleuriste ou client");
+            manques.add("votre rôle");
         }
-        
-        
-        if(EmailValide() && NomValide() && PrenomValide() && MDPValide() && CheckFleuriste()){
+        if(!PrenomValide()){
+            manques.add("le prénom");
+        }
+        if(!NomValide()){
+            manques.add("le nom");
+        }
+        if(!EmailValide()){
+            manques.add("un e-mail valide");
+        }
+        if(!MDPValide()){
+            manques.add("un mot de passe");
+        }
+        if(!AdresseValide()){
+            manques.add("l'adresse (numéro, rue, code postal à 5 chiffres)");
+        }
+        if(!manques.isEmpty()){
+            Theme.dire(MessageLabel, "À compléter : " + String.join(", ", manques) + ".", true);
+            return;
+        }
+
+        if(CheckFleuriste()){
             try(Connection connection = DriverManager.getConnection(url)){
                 UtilisateurDAO utilisateurDAO = new UtilisateurDAO(connection);
                 GestionUtilisateurs gestionUtilisateurs = new GestionUtilisateurs(utilisateurDAO);
@@ -428,7 +449,7 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
             vue.setVisible(true);
         }
         
-        if(EmailValide() && NomValide() && PrenomValide() && MDPValide() && CheckClient()){
+        if(CheckClient()){
             try(Connection connection = DriverManager.getConnection(url)){
                 UtilisateurDAO utilisateurDAO = new UtilisateurDAO(connection);
                 GestionUtilisateurs gestionUtilisateurs = new GestionUtilisateurs(utilisateurDAO);

@@ -32,8 +32,7 @@ public abstract class FleurAbstraite implements Fleur {
 
 @Override
 public String toString() {
-    String prixFormate = (prix % 1 == 0) ? String.format("%.0f", prix) : String.format("%.2f", prix);
-    return nom + " (" + description + ") - " + prixFormate + " €";
+    return nom + " (" + description + ") - " + Prix.format(prix);
 }
 
 
