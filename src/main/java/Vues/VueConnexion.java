@@ -8,13 +8,16 @@ import dao.UtilisateurDAO;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import javax.swing.ImageIcon;
+import java.util.List;
+import javax.swing.JTextArea;
+import model.Pivoine;
 import model.Utilisateur;
 import services.GestionUtilisateurs;
 
 public class VueConnexion extends javax.swing.JFrame /*implements ObserverConnexion*/{
 
     private String url = "jdbc:sqlite:utilisateurs.db";
+    private final JTextArea MessageLabel = Theme.message();
     
     
     /**
@@ -23,17 +26,31 @@ public class VueConnexion extends javax.swing.JFrame /*implements ObserverConnex
     public VueConnexion() {
         initComponents();
         
-        initImages();
+        habiller();
     }
     
     
-    private void initImages(){
-        ImageIcon originalImage1 = new javax.swing.ImageIcon(getClass().getResource("/images/marche-fleurs.jpg"));
-        ImageIcon resizedImage1 = new javax.swing.ImageIcon(originalImage1.getImage().getScaledInstance(300, 300, java.awt.Image.SCALE_SMOOTH));
-        FlowerShopLabel.setIcon(resizedImage1);
-       
+    private void habiller(){
+        Theme.titre(jLabel1, "Connectez-vous");
+        Theme.champ(EmailTextField);
+        Theme.champ(MDPField);
+        Theme.boutonPrincipal(ConnecterBtn, "Se connecter");
+        Theme.etiquette(jLabel4);
+        Theme.bouton(CreerCptBtn, "Créer un compte");
+
+        Theme.Colonne commandes = new Theme.Colonne()
+                .ajouter(jLabel1, 0)
+                .ajouter(Theme.legende("E-mail", EmailTextField), 28)
+                .ajouter(Theme.legende("Mot de passe", MDPField), 16)
+                .ajouter(MessageLabel, 12)
+                .ajouter(ConnecterBtn, 4)
+                .ressort()
+                .ajouter(jLabel4, 0)
+                .ajouter(CreerCptBtn, 8);
+        Theme.composer(this, "Connexion", commandes, 380, new PlancheHerbier(List.of(new Pivoine()), 1));
+        getRootPane().setDefaultButton(ConnecterBtn);
     }
-    
+
     private String getEmail(){
         return EmailTextField.getText();
     }
@@ -44,7 +61,7 @@ public class VueConnexion extends javax.swing.JFrame /*implements ObserverConnex
     
     private void resetAll() {
         EmailTextField.setText("");
-        MDPField.setText("motdepasse");
+        MDPField.setText("");
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -208,11 +225,12 @@ public class VueConnexion extends javax.swing.JFrame /*implements ObserverConnex
                 VueAccueilClient vue = new VueAccueilClient();
                 vue.setVisible(true);
             } else {
-                System.out.println("Email ou mot de passe incorrect");
+                Theme.dire(MessageLabel, "E-mail ou mot de passe incorrect.", true);
             }
             
         }catch(SQLException ex){
-            System.out.println("Erreur de connexion à la base de données : " + ex.getMessage());
+            System.err.println("Erreur de connexion à la base de données : " + ex.getMessage());
+            Theme.dire(MessageLabel, "La base des comptes est inaccessible. Fermez l'application et relancez-la.", true);
         } 
     }//GEN-LAST:event_ConnecterBtnActionPerformed
 

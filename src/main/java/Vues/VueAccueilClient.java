@@ -2,37 +2,53 @@ package Vues;
 import Controller.Controller;
 import javax.swing.*;
 import model.Panier;
+import model.Prix;
 
-public class VueAccueilClient extends JFrame {
-    
+public class VueAccueilClient extends JFrame implements Observer {
+
     private final Panier m_panier;
     private Controller m_controller; // Référence au contrôleur
+    private final JLabel EtatPanier = new JLabel();
     /**
      * Creates new form VueAccueilClient
      */
     public VueAccueilClient() {
         initComponents();
-       
+
         m_panier = new Panier();
         m_controller = new Controller(m_panier);
-        
-        initImages();
+        m_controller.abonne(this);
 
+        habiller();
+        miseAJour(m_panier);
     }
-    
 
-    void initImages(){
-        ImageIcon originalImage1 = new javax.swing.ImageIcon(getClass().getResource("/images/shopping-cart.png"));
-        ImageIcon resizedImage1 = new javax.swing.ImageIcon(originalImage1.getImage().getScaledInstance(70, 70, java.awt.Image.SCALE_SMOOTH));
-        LabelPanier.setIcon(resizedImage1);
-        
-        ImageIcon originalImage2 = new javax.swing.ImageIcon(getClass().getResource("/images/logout.png"));
-        ImageIcon resizedImage2 = new javax.swing.ImageIcon(originalImage2.getImage().getScaledInstance(70, 70, java.awt.Image.SCALE_SMOOTH));
-        LabelDeconnexion.setIcon(resizedImage2);
-        
-        ImageIcon originalImage3 = new javax.swing.ImageIcon(getClass().getResource("/images/star.png"));
-        ImageIcon resizedImage3 = new javax.swing.ImageIcon(originalImage3.getImage().getScaledInstance(70, 70, java.awt.Image.SCALE_SMOOTH));
-        LabelAvis.setIcon(resizedImage3);
+    private void habiller(){
+        Theme.titre(jLabel4, "Bienvenue");
+        Theme.boutonPrincipal(Personnaliserbtn, "Composer un bouquet");
+        Theme.bouton(PanierBtn, "Voir le panier");
+        Theme.bouton(AvisBtn, "Donner un avis");
+        Theme.bouton(DeconnexionBtn, "Se déconnecter");
+        JTextArea presentation = Theme.paragraphe("Dix fleurs vendues à la tige. Choisissez les vôtres, puis un papier et un vase.", 3);
+        Theme.etiquette(EtatPanier);
+
+        Theme.Colonne commandes = new Theme.Colonne()
+                .ajouter(jLabel4, 0)
+                .ajouter(presentation, 12)
+                .ajouter(Personnaliserbtn, 28)
+                .ajouter(PanierBtn, 28)
+                .ajouter(EtatPanier, 8)
+                .ajouter(AvisBtn, 28)
+                .ressort()
+                .ajouter(DeconnexionBtn, 0);
+        Theme.composer(this, "Boutique de fleurs", commandes, 280, new PlancheHerbier(Herbier.especes(), 5));
+    }
+
+    @Override
+    public void miseAJour(Panier p) {
+        int nombre = p.getArticles().size();
+        EtatPanier.setText(nombre == 0 ? "Le panier est vide."
+                : nombre + (nombre == 1 ? " bouquet, " : " bouquets, ") + Prix.format(p.calculerPrixTotal()));
     }
 
     /**
@@ -198,17 +214,6 @@ public class VueAccueilClient extends JFrame {
         VueAvisClient vue = new VueAvisClient(this);
         vue.setVisible(true);
     }//GEN-LAST:event_AvisBtnActionPerformed
-
-   private void BtnBqt1ActionPerformed(java.awt.event.ActionEvent evt) {
-    /*try {
-        controller.ajouter(new Fleur("Bouquet 1") {}); // Ajoute un fruit (ou une fleur) au panier
-        JOptionPane.showMessageDialog(this, "Bouquet 1 ajouté au panier !");
-    } catch (Exception ex) {
-        JOptionPane.showMessageDialog(this, "Erreur : " + ex.getMessage());
-    }*/
-}
-
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AvisBtn;

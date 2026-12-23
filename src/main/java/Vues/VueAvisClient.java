@@ -4,13 +4,43 @@
  */
 package Vues;
 
+import java.util.List;
+import javax.swing.JTextArea;
+import model.Marguerite;
+
 public class VueAvisClient extends javax.swing.JFrame {
 
     private VueAccueilClient vue;
-    
+    private final JTextArea MessageLabel = Theme.message();
+
     public VueAvisClient(VueAccueilClient v) {
         initComponents();
         this.vue = v;
+        habiller();
+    }
+
+    private void habiller(){
+        Theme.titre(jLabel1, "Donnez votre avis");
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "La Belle Fleur" }));
+        Theme.liste(jComboBox1);
+        jSpinner1.setValue(5);
+        Theme.compteur(jSpinner1);
+        jSpinner1.setToolTipText(null);
+        Theme.zoneDeSaisie(jTextArea1, jScrollPane1);
+        Theme.boutonPrincipal(jButton1, "Envoyer l'avis");
+        Theme.bouton(AccueilBtn, "Retour à l'accueil");
+        jButton1.addActionListener(e -> Theme.dire(MessageLabel,
+                "L'envoi des avis n'est pas encore branché : votre texte n'a pas été enregistré.", false));
+
+        Theme.Colonne commandes = new Theme.Colonne()
+                .ajouter(jLabel1, 0)
+                .ajouter(Theme.rangee(10, new double[]{2, 1},
+                        Theme.legende("Boutique", jComboBox1), Theme.legende("Note sur 5", jSpinner1)), 24)
+                .etirer(Theme.legende("Commentaire", jScrollPane1), 18)
+                .ajouter(MessageLabel, 12)
+                .ajouter(jButton1, 4)
+                .ajouter(AccueilBtn, 10);
+        Theme.composer(this, "Donner un avis", commandes, 420, new PlancheHerbier(List.of(new Marguerite()), 1));
     }
 
     /**
@@ -148,8 +178,8 @@ public class VueAvisClient extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void AccueilBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccueilBtnActionPerformed
-        this.setVisible(false);
         vue.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_AccueilBtnActionPerformed
 
 

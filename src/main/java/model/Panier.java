@@ -48,7 +48,7 @@ public class Panier {
         for (Bouquet b : bouquets) {
             sb.append(b.toString()).append("\n");
         }
-        sb.append("Prix total : ").append(calculerPrixTotal()).append(" €");
+        sb.append("Prix total : ").append(Prix.format(calculerPrixTotal()));
         return sb.toString();
     }
 
@@ -57,11 +57,15 @@ public class Panier {
     }
 
     public String getDescription() {
-        String desc = "";
+        StringBuilder desc = new StringBuilder();
+        int numero = 1;
         for(Bouquet b : bouquets){
-            desc += b.toString();
+            if(numero > 1){
+                desc.append("\n\n");
+            }
+            desc.append("Bouquet ").append(numero++).append("\n").append(b.getResume());
         }
-        return desc;
+        return desc.toString();
     }
 
     public double getPrix() {

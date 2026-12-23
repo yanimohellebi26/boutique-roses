@@ -2,16 +2,24 @@
 
 [![CI](https://github.com/yanimohellebi26/boutique-roses/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/boutique-roses/actions/workflows/ci.yml)
 
-Application de bureau Java (Swing) pour une **boutique de fleurs en ligne**, réalisée en équipe dans le cadre d'un cours de Génie Logiciel. Elle met en œuvre les patrons **MVC**, **DAO** et **Observer**, avec une base **SQLite** et une suite de **168 tests JUnit 5**.
+Application de bureau Java (Swing) pour une **boutique de fleurs en ligne**, réalisée en équipe dans le cadre d'un cours de Génie Logiciel. Elle met en œuvre les patrons **MVC**, **DAO** et **Observer**, avec une base **SQLite** et une suite de **176 tests JUnit 5**.
+
+![Écran de composition : à gauche le choix de la fleur, du papier et du vase, à droite le bouquet dessiné avec une étiquette par espèce](docs/captures/personnalisation-bouquet.png)
+
+Le bouquet est dessiné en Java2D, une forme et une couleur par espèce. Il se complète à chaque tige ajoutée : le composant `DessinBouquet` est abonné au contrôleur par le patron Observer.
 
 ## Fonctionnalités
 
 - Création de compte et connexion (client ou fleuriste), comptes stockés dans SQLite
-- Accueil client : personnalisation de bouquet, panier, avis
-- Personnalisation de bouquet : choix des fleurs, du papier et du vase, description mise à jour en direct
-- Panier synchronisé entre les vues grâce au patron Observer
+- Accueil client : les dix fleurs vendues, avec leur prix, et l'accès au bouquet, au panier et aux avis
+- Composition d'un bouquet : dix fleurs, trois papiers, deux vases ; le dessin et le prix suivent chaque choix
+- Panier : chaque bouquet y est redessiné avec son prix, et les vues restent synchronisées grâce au patron Observer
 - Modèle métier : fleurs (`Rose`, `Tulipe`, `Orchidee`…), `Bouquet`, `Produit`, `Commande`, `Client`, `Fleuriste`
-- Interface Swing conçue avec l'éditeur de formulaires de NetBeans (fichiers `.form`)
+- Interface Swing : composants déclarés dans l'éditeur de formulaires de NetBeans (fichiers `.form`), habillés et disposés par une classe commune, `Theme`
+
+| Accueil | Panier |
+|---|---|
+| ![Accueil : les dix fleurs présentées comme une planche d'herbier](docs/captures/accueil-client.png) | ![Panier : trois bouquets posés sur une étagère avec leur prix](docs/captures/panier.png) |
 
 ## Architecture
 
@@ -23,6 +31,7 @@ flowchart LR
         V3[VueAccueilClient]
         V4[VuePersonnalisationBouquetClient]
         V5[VuePanierClient]
+        V6[DessinBouquet]
     end
     subgraph Ctrl["Contrôleur (package Controller)"]
         C[Controller]
@@ -48,14 +57,15 @@ flowchart LR
 
     V4 & V5 -->|"ajouter / enlever"| C
     C -->|hérite de| O
-    O -.->|"miseAJour(panier)"| V4 & V5
+    O -.->|"miseAJour(panier)"| V3 & V4 & V5
+    O -.->|"bouquetModifie(bouquet)"| V4 & V6
     C --> P
     P --> B --> F
     V1 & V2 --> GU --> UD --> DB
     PD & CD --> DB
 ```
 
-### Patron Observer : ajout d'un bouquet au panier
+### Patron Observer : composer un bouquet et le mettre au panier
 
 ```mermaid
 sequenceDiagram
@@ -63,13 +73,18 @@ sequenceDiagram
     participant VP as VuePersonnalisationBouquetClient
     participant C as Controller (Observable)
     participant P as Panier
-    participant VPa as VuePanierClient
-    Client->>VP: clic « Validez et ajouter au panier »
-    VP->>C: ajouter(bouquet)
+    participant D as DessinBouquet
+    participant VA as VueAccueilClient
+    Client->>VP: clic « Ajouter la tige »
+    VP->>C: ajouterFleur(fleur)
+    C-->>D: bouquetModifie(bouquet)
+    C-->>VP: bouquetModifie(bouquet)
+    Note over D: la nouvelle tige pousse dans le dessin
+    Client->>VP: clic « Mettre au panier »
+    VP->>C: validerBouquet()
     C->>P: ajouterBouquet(bouquet)
     C-->>VP: miseAJour(panier)
-    C-->>VPa: miseAJour(panier)
-    Note over VP,VPa: chaque vue abonnée réaffiche le contenu du panier
+    C-->>VA: miseAJour(panier)
 ```
 
 ### Navigation entre les vues
@@ -93,12 +108,13 @@ src/
 ├── main/java/
 │   ├── EBoutiqueDeFleurs.java   # point d'entrée (ouvre VueCreationDeCompte)
 │   ├── Controller/              # Controller, Observable
-│   ├── Vues/                    # vues Swing (.java + .form NetBeans), interface Observer
+│   ├── Vues/                    # vues Swing (.java + .form NetBeans), interface Observer,
+│   │                            # Theme, Herbier (fleurs), DessinBouquet, PlancheHerbier
 │   ├── model/                   # fleurs, Bouquet, Panier, Produit, Commande, utilisateurs
 │   ├── services/                # GestionUtilisateurs, GestionProduits, GestionCommandes
 │   └── dao/                     # UtilisateurDAO, ProduitDAO, CommandeDAO (JDBC)
-├── main/resources/images/       # icônes et photos de l'interface
-└── test/java/                   # 15 classes de test JUnit 5 + Mockito
+├── main/resources/              # police National Park, photo de l'écran fleuriste
+└── test/java/                   # 16 classes de test JUnit 5 + Mockito, outil CaptureVues
 ```
 
 ## Compilation et exécution
@@ -115,12 +131,18 @@ La base `utilisateurs.db` est créée dans le dossier courant au premier lanceme
 ## Tests
 
 ```bash
-mvn verify        # compile, lance les 168 tests JUnit 5 et produit le rapport JaCoCo
+mvn verify        # compile, lance les 176 tests JUnit 5 et produit le rapport JaCoCo
 ```
 
-- 15 classes de test (JUnit 5 + Mockito) : modèle, DAO (connexions JDBC simulées), services et une vue Swing.
+- 16 classes de test (JUnit 5 + Mockito) : modèle, DAO (connexions JDBC simulées), services et vues Swing. `TestDessinBouquet` compare les pixels du dessin avant et après chaque choix, et vérifie qu'aucun titre, libellé ou bouton des fenêtres client n'est tronqué.
 - Rapport de couverture : `target/site/jacoco/index.html`.
-- `testPersonnalisationBouquet` ouvre une fenêtre Swing : il faut un affichage. Sur une machine sans écran (CI, serveur), lancer `xvfb-run -a mvn verify`.
+- `testPersonnalisationBouquet` et `TestDessinBouquet` créent des fenêtres Swing : il faut un affichage. Sur une machine sans écran (CI, serveur), lancer `xvfb-run -a mvn verify`.
+
+Les captures de ce README se refont avec :
+
+```bash
+mvn -q test-compile exec:java -Dexec.mainClass=CaptureVues -Dexec.classpathScope=test -Dexec.args=docs/captures
+```
 
 ## Limites connues
 
@@ -128,6 +150,7 @@ Projet pédagogique, pas une application de production :
 
 - les mots de passe sont stockés en clair dans SQLite ;
 - `CommandeDAO` enregistre le panier sous forme de résumé JSON, mais ne reconstruit pas les bouquets à la relecture ;
+- « Commander » et « Envoyer l'avis » ne sont pas reliés aux services : l'écran le dit au clic, rien n'est enregistré ;
 - côté fleuriste, `VueDetailsBoutiqueFleuriste` et `VueAjoutBouquetBoutique` sont des maquettes sans action (la seconde n'est ouverte nulle part).
 
 ## Équipe
@@ -138,7 +161,7 @@ Projet réalisé à quatre (voir l'historique git) : Bahdjjaa, Alicia Abib, doun
 
 [MIT](LICENSE).
 
-Photos de l'interface (`marche-fleurs`, `boutique-fleuriste`, `bouquet-vase`, `bouquet-panier`, `rose`, `rosiers-en-pot`) : images générées par IA (Gemini 2.5 Flash Image), aucun lieu réel.
+Police [National Park](https://github.com/benhoepner/National-Park), licence [OFL 1.1](src/main/resources/fonts/NationalPark-OFL.txt). La photo de l'écran fleuriste (`boutique-fleuriste`) est générée par IA (Gemini 2.5 Flash Image) et ne montre aucun lieu réel.
 
 ## Technologies
 

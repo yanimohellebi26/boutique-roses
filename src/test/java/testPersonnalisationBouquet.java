@@ -99,7 +99,10 @@ public void testSelectionVase() {
     VuePersonnalisationBouquetClient v = new VuePersonnalisationBouquetClient(vue, m_controller);
     JButton b = (JButton) TestUtils.getChildNamed(v,"ValiderBtn");
     JTextArea t = (JTextArea) TestUtils.getChildNamed(v, "DescriptionTextArea");
+    assertTrue(!b.isEnabled(), "Un bouquet vide ne se met pas au panier.");
+    ((JButton) TestUtils.getChildNamed(v,"AjouterFleurBtn")).doClick();
     b.doClick();
+    assertTrue(panier.getArticles().size() == 1, "Le bouquet doit être dans le panier.");
     String description = t.getText();
     assertTrue(description.contains(panier.getDescription()));
     

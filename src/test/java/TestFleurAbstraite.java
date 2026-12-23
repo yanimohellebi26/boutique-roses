@@ -48,7 +48,7 @@ public void testToString() {
 
     assertTrue(result.contains("Lys"), "La chaîne doit contenir le nom.");
     assertTrue(result.contains("(Lys blanc pur)"), "La chaîne doit contenir la description.");
-    assertTrue(result.contains(" 3 €"), "La chaîne doit contenir le prix formaté et le symbole euro.");
+    assertTrue(result.contains(" 3,00 €"), "La chaîne doit contenir le prix formaté et le symbole euro.");
 }
 
 
