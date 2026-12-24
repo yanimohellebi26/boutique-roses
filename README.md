@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/yanimohellebi26/boutique-roses/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/boutique-roses/actions/workflows/ci.yml)
 
+> **In English.** A Java Swing desktop application for a flower shop, built as a team for a software engineering course. It shows the MVC, DAO and Observer patterns on a SQLite database, for example when a customer composes a bouquet and the cart updates itself. 176 JUnit 5 tests run with Maven. This is coursework, not a production shop: passwords are stored in plain text and the order button is not connected to a service. There is no online demo.
+
 Application de bureau Java (Swing) pour une **boutique de fleurs en ligne**, réalisée en équipe dans le cadre d'un cours de Génie Logiciel. Elle met en œuvre les patrons **MVC**, **DAO** et **Observer**, avec une base **SQLite** et une suite de **176 tests JUnit 5**.
 
 ![Écran de composition : à gauche le choix de la fleur, du papier et du vase, à droite le bouquet dessiné avec une étiquette par espèce](docs/captures/personnalisation-bouquet.png)
