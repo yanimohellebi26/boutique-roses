@@ -1,5 +1,6 @@
 import dao.UtilisateurDAO;
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import org.junit.jupiter.api.Test;
@@ -18,6 +19,7 @@ import model.Fleuriste;
 import model.Produit;
 import model.Utilisateur;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -26,7 +28,25 @@ import services.GestionUtilisateurs;
 
 
 public class TestUtilisateurDao {
-    
+
+    @Test
+    public void testEmailDejaPrisSurUneVraieBase() throws SQLException {
+        try (Connection connexion = DriverManager.getConnection("jdbc:sqlite::memory:")) {
+            UtilisateurDAO dao = new UtilisateurDAO(connexion);
+            Client premier = new Client(1, "Martin", "Alex", "alex@example.com", "essai", "3 rue Haute 69005", "Roses");
+            Client doublon = new Client(2, "Durand", "Camille", "alex@example.com", "essai", "12 rue Basse 69001", "Lys");
+
+            SQLException sansTable = assertThrows(SQLException.class, () -> dao.ajouterUtilisateur(premier));
+            assertFalse(UtilisateurDAO.estEmailDejaPris(sansTable), "Une autre panne n'est pas un doublon.");
+
+            dao.creerTableUtilisateurs();
+            dao.ajouterUtilisateur(premier);
+            SQLException refus = assertThrows(SQLException.class, () -> dao.ajouterUtilisateur(doublon));
+            assertTrue(UtilisateurDAO.estEmailDejaPris(refus), "Message reçu : " + refus.getMessage());
+            assertEquals(1, dao.obtenirTousLesUtilisateurs().size());
+        }
+    }
+
   @Test
 public void testAjouterClient() throws SQLException {
     Connection mockConnection = mock(Connection.class);
