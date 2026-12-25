@@ -19,7 +19,7 @@ import services.GestionUtilisateurs;
 
 public class VueCreationDeCompte extends javax.swing.JFrame {
     
-    private String url = "jdbc:sqlite:utilisateurs.db";
+    private final String url;
     private final JTextArea MessageLabel = Theme.message();
     private final ButtonGroup roles = new ButtonGroup();
 
@@ -27,11 +27,32 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
      * Creates new form VueCreationDeCompte
      */
     public VueCreationDeCompte() {
+        this("jdbc:sqlite:utilisateurs.db");
+    }
+
+    /** Même écran sur une autre base : les tests en utilisent une temporaire. */
+    public VueCreationDeCompte(String url) {
+        this.url = url;
         initComponents();
+        nommer();
         habiller();
     }
-    
-    
+
+    // Noms par lesquels les tests retrouvent les composants
+    private void nommer(){
+        ClientCheckBox.setName("ClientCheckBox");
+        FleuristeCheckBox.setName("FleuristeCheckBox");
+        PrenomTextField.setName("PrenomTextField");
+        NomTextField.setName("NomTextField");
+        EmailTextField.setName("EmailTextField");
+        MDPField.setName("MDPField");
+        NumRueField.setName("NumRueField");
+        RueField.setName("RueField");
+        CPField.setName("CPField");
+        CreerCompteBtn.setName("CreerCompteBtn");
+        MessageLabel.setName("MessageLabel");
+    }
+
     private void habiller(){
         Theme.titre(jLabel1, "Créez votre compte");
         for(JTextField champ : champs()){
@@ -429,45 +450,28 @@ public class VueCreationDeCompte extends javax.swing.JFrame {
             return;
         }
 
-        if(CheckFleuriste()){
-            try(Connection connection = DriverManager.getConnection(url)){
-                UtilisateurDAO utilisateurDAO = new UtilisateurDAO(connection);
-                GestionUtilisateurs gestionUtilisateurs = new GestionUtilisateurs(utilisateurDAO);
-                
-                // Créer la table utilisateurs
-                utilisateurDAO.creerTableUtilisateurs();
-                Utilisateur fleuriste = new Fleuriste(2, this.getNom(), this.getPrenom(), this.getEmail(), this.getMDP(), this.getAdresse(), "La Belle Fleur");
-                gestionUtilisateurs.ajouterUtilisateur(fleuriste);
-                System.out.println("Fleuriste ajouté avec succès !");
-                
-            }catch (SQLException ex) {
-                System.out.println("Erreur de connexion à la base de données : " + ex.getMessage());
-            }
-            
-            this.setVisible(false);
-            VueDetailsBoutiqueFleuriste vue = new VueDetailsBoutiqueFleuriste();
-            vue.setVisible(true);
+        boolean fleuriste = CheckFleuriste();
+        Utilisateur nouveau = fleuriste
+                ? new Fleuriste(2, this.getNom(), this.getPrenom(), this.getEmail(), this.getMDP(), this.getAdresse(), "La Belle Fleur")
+                : new Client(1, this.getNom(), this.getPrenom(), this.getEmail(), this.getMDP(), this.getAdresse(), "Roses");
+
+        try(Connection connection = DriverManager.getConnection(url)){
+            UtilisateurDAO utilisateurDAO = new UtilisateurDAO(connection);
+            // La base n'est pas versionnée : créer la table au premier lancement
+            utilisateurDAO.creerTableUtilisateurs();
+            new GestionUtilisateurs(utilisateurDAO).ajouterUtilisateur(nouveau);
+        }catch (SQLException ex) {
+            // Sans compte enregistré, on reste sur cet écran, saisie conservée
+            System.err.println("Inscription impossible : " + ex.getMessage());
+            Theme.dire(MessageLabel, UtilisateurDAO.estEmailDejaPris(ex)
+                    ? "Un compte existe déjà avec cet e-mail. Connectez-vous ou utilisez un autre e-mail."
+                    : "La base des comptes est inaccessible. Fermez l'application et relancez-la.", true);
+            return;
         }
-        
-        if(CheckClient()){
-            try(Connection connection = DriverManager.getConnection(url)){
-                UtilisateurDAO utilisateurDAO = new UtilisateurDAO(connection);
-                GestionUtilisateurs gestionUtilisateurs = new GestionUtilisateurs(utilisateurDAO);
-                
-                // Créer la table utilisateurs
-                utilisateurDAO.creerTableUtilisateurs();
-                Utilisateur client = new Client(1, this.getNom(), this.getPrenom(), this.getEmail(), this.getMDP(), this.getAdresse(), "Roses");
-                gestionUtilisateurs.ajouterUtilisateur(client);
-                System.out.println("Client ajouté avec succès !");
-     
-            }catch (SQLException ex) {
-                System.out.println("Erreur de connexion à la base de données : " + ex.getMessage());
-            }
-            this.setVisible(false);
-            VueAccueilClient vue = new VueAccueilClient();
-            vue.setVisible(true);
-        }
-        
+
+        this.setVisible(false);
+        JFrame vue = fleuriste ? new VueDetailsBoutiqueFleuriste() : new VueAccueilClient();
+        vue.setVisible(true);
     }//GEN-LAST:event_CreerCompteBtnActionPerformed
 
     private void AnnulerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AnnulerBtnActionPerformed

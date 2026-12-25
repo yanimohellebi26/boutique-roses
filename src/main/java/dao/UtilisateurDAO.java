@@ -55,6 +55,12 @@ public class UtilisateurDAO {
         }
     }
 
+    // L'e-mail est la seule colonne UNIQUE de la table : SQLite nomme la contrainte dans son message
+    public static boolean estEmailDejaPris(SQLException ex) {
+        String message = ex.getMessage();
+        return message != null && message.contains("UNIQUE constraint failed: utilisateurs.email");
+    }
+
     // Méthode pour obtenir un utilisateur par email et mot de passe
     public Utilisateur obtenirUtilisateurParEmailEtMotDePasse(String email, String motDePasse) throws SQLException {
         String query = "SELECT * FROM utilisateurs WHERE email = ? AND motDePasse = ?";

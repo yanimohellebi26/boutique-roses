@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/yanimohellebi26/boutique-roses/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/boutique-roses/actions/workflows/ci.yml)
 
-> **In English.** A Java Swing desktop application for a flower shop, built as a team for a software engineering course. It shows the MVC, DAO and Observer patterns on a SQLite database, for example when a customer composes a bouquet and the cart updates itself. 176 JUnit 5 tests run with Maven. This is coursework, not a production shop: passwords are stored in plain text and the order button is not connected to a service. There is no online demo.
+> **In English.** A Java Swing desktop application for a flower shop, built as a team for a software engineering course. It shows the MVC, DAO and Observer patterns on a SQLite database, for example when a customer composes a bouquet and the cart updates itself. 183 JUnit 5 tests run with Maven. This is coursework, not a production shop: passwords are stored in plain text and the order button is not connected to a service. There is no online demo.
 
-Application de bureau Java (Swing) pour une **boutique de fleurs en ligne**, réalisée en équipe dans le cadre d'un cours de Génie Logiciel. Elle met en œuvre les patrons **MVC**, **DAO** et **Observer**, avec une base **SQLite** et une suite de **176 tests JUnit 5**.
+Application de bureau Java (Swing) pour une **boutique de fleurs en ligne**, réalisée en équipe dans le cadre d'un cours de Génie Logiciel. Elle met en œuvre les patrons **MVC**, **DAO** et **Observer**, avec une base **SQLite** et une suite de **183 tests JUnit 5**.
 
 ![Écran de composition : à gauche le choix de la fleur, du papier et du vase, à droite le bouquet dessiné avec une étiquette par espèce](docs/captures/personnalisation-bouquet.png)
 
@@ -116,7 +116,7 @@ src/
 │   ├── services/                # GestionUtilisateurs, GestionProduits, GestionCommandes
 │   └── dao/                     # UtilisateurDAO, ProduitDAO, CommandeDAO (JDBC)
 ├── main/resources/              # police National Park, photo de l'écran fleuriste
-└── test/java/                   # 16 classes de test JUnit 5 + Mockito, outil CaptureVues
+└── test/java/                   # 17 classes de test JUnit 5 + Mockito, outil CaptureVues
 ```
 
 ## Compilation et exécution
@@ -133,12 +133,13 @@ La base `utilisateurs.db` est créée dans le dossier courant au premier lanceme
 ## Tests
 
 ```bash
-mvn verify        # compile, lance les 176 tests JUnit 5 et produit le rapport JaCoCo
+mvn verify        # compile, lance les 183 tests JUnit 5 et produit le rapport JaCoCo
 ```
 
-- 16 classes de test (JUnit 5 + Mockito) : modèle, DAO (connexions JDBC simulées), services et vues Swing. `TestDessinBouquet` compare les pixels du dessin avant et après chaque choix, et vérifie qu'aucun titre, libellé ou bouton des fenêtres client n'est tronqué.
+- 17 classes de test (JUnit 5 + Mockito) : modèle, DAO (connexions JDBC simulées), services et vues Swing. `TestDessinBouquet` compare les pixels du dessin avant et après chaque choix, et vérifie qu'aucun titre, libellé ou bouton des fenêtres client n'est tronqué.
+- `TestCreationDeCompte` remplit l'écran d'inscription sur une base SQLite temporaire : un e-mail déjà pris ou une base inaccessible doit laisser l'écran ouvert, avec un message.
 - Rapport de couverture : `target/site/jacoco/index.html`.
-- `testPersonnalisationBouquet` et `TestDessinBouquet` créent des fenêtres Swing : il faut un affichage. Sur une machine sans écran (CI, serveur), lancer `xvfb-run -a mvn verify`.
+- `TestCreationDeCompte`, `testPersonnalisationBouquet` et `TestDessinBouquet` créent des fenêtres Swing : il faut un affichage. Sur une machine sans écran (CI, serveur), lancer `xvfb-run -a mvn verify`.
 
 Les captures de ce README se refont avec :
 
